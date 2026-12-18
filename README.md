@@ -31,6 +31,25 @@ random graph in 44 and no graph at all in 37 ([postmortem](docs/DOOMXFLY_POSTMOR
 bot well enough to finish the level about half the time, and the fly connectome in the middle can be swapped for
 a random network of the same size.
 
+**What doomFlybot does differently.** It does not try to build a Doom agent. It asks whether the connectome's
+own wiring computes anything a fly is known to compute, and whether that carries into the game.
+
+- **Controls on everything.** DOOM-x-Fly trained no agent on a shuffled graph. Here every number for the real
+  connectome sits beside the same number for a ladder of null models (up to 25 scrambled graphs, rewires that keep
+  cell type, side and visual column, random graphs, and no network), each set up by the same written rule.
+  DOOM-x-Fly itself was rerun with those controls (stages X to X3).
+- **No trained readout where it matters.** Instead of training a network on 10,500 neurons to copy a bot, the
+  main stages read named neurons the fly uses: HS cells and DNp15 for the turning reflex, LPLC2 for looming,
+  DNa02 for smell, the b1 motor neuron for the haltere. The question is whether the wiring alone makes them
+  respond correctly. The turning reflex was then run in closed loop in the game, nothing fitted, to see whether it
+  holds the player's heading against an imposed drift.
+- **A fitted eye.** A published model of the fly eye (flyvis), not a hand-built motion detector, feeds the
+  connectome's own visual cells.
+- **Pre-registered.** Pass lines were written in [docs/PREREG.md](docs/PREREG.md) before each run, and two failed
+  runs end a stage, so negative results are reported as they came out.
+- **A second model.** The turn and smell tests were repeated in a spiking model with published constants (stage
+  SP), to check that the answers are not an artefact of the rate model.
+
 ## Answer
 
 **Not for playing Doom.** Wherever a readout is trained, to play or to decode the player's self-motion, the
