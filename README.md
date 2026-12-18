@@ -19,6 +19,18 @@ degree-matched, type-matched or random null connectomes of the same size do not?
   size) and a no-network arm, all under the same rules. If the nulls do as well, the connectivity is not what
   does the work. Every result here is reported that way.
 
+**What DOOM-x-Fly's agent actually does.** It walks to the exit of Doom's first level (E1M1), which needs no
+key. Frames go through a hand-built motion detector, not part of the connectome, into the connectome run as a
+fixed network with nothing trained. A trained 256-unit network then reads about 10,500 of its neurons, seven in
+eight of them one synapse from the eye input, and picks the moves. That readout is trained to copy a scripted
+navigator that reads the map and its own position, which the player cannot see. Actions are sampled with added
+randomness; with little randomness the agent gets stuck and almost never finishes (1 to 3 exits in 32). In our
+rerun of 100 games it reached the exit in 46, was killed by monsters on the way in 49 and ran out of time in 5,
+killing 1.4 monsters a game on average. Graphs with the fly's wiring shuffled reached the exit in 49 and 48, a
+random graph in 44 and no graph at all in 37 ([postmortem](docs/DOOMXFLY_POSTMORTEM.md)). It copies a map-reading
+bot well enough to finish the level about half the time, and the fly connectome in the middle can be swapped for
+a random network of the same size.
+
 ## Answer
 
 **Not for playing Doom.** Wherever a readout is trained, to play or to decode the player's self-motion, the
