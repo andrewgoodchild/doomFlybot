@@ -64,7 +64,9 @@ keep each neuron's cell type, side and retinotopic column do just as well, so in
 only type-level connectivity, not the individual synaptic wiring. Looming detection by LPLC2 and olfactory
 steering from one antenna, whether from every olfactory receptor neuron at once or from single food (vinegar)
 and pheromone (cVA) channels, and with a near-side release boost or wind steering gated by odour added, do not
-work in this model.
+work in the rate model. In a spiking model (stages SP and SP2) food with cVA on one antenna does drive DNp15, the
+optomotor descending neuron, strongly toward that side, beyond every scrambled graph; but, like the reflex, the
+type-level nulls match it, and the main steering neuron for smell (DNa02) does not respond.
 
 Four limits:
 
@@ -83,7 +85,7 @@ Four limits:
 
 The stage-by-stage evidence is in [Results](#results) below.
 
-**Status:** closed on 2026-12-17. Stages F0, P, F1, X, X2, X3, R, R2 to R8, L and S are read; R7b, R7c and SP
+**Status:** closed on 2026-12-17. Stages F0, P, F1, X, X2, X3, R, R2 to R8, L and S are read; R7b, R7c, SP and SP2
 (a spiking model) were added at Andrew's request and are read. F2 and F3 were not run.
 
 ## What the model fly is shown
@@ -120,7 +122,8 @@ What the tests say:
 
 - **Known fly computations fail:** the LPLC2 looming detectors do not prefer looming (stages P and L), and odour on one
   antenna barely drives the steering descending neurons, from all channels at once (R7) from single food and
-  pheromone channels (R7b), or with near-side release added (R7c); odour does not gate wind steering (R7c).
+  pheromone channels (R7b), or with near-side release added (R7c); odour does not gate wind steering (R7c). The
+  exception is in the spiking model: food with cVA on one side drives DNp15 toward it (SP2), at type level.
 - **Null connectomes do as well** wherever a readout is trained (stages F1, X, X2, X3).
 - **One thing survives:** an optomotor turning signal reaches the right steering neurons with the right sign (R, R2, R4)
   and holds the player's heading in the game (R6), better than each of five random graphs (R8). It needs only
@@ -149,6 +152,7 @@ connectome-constrained network, between a hand-built or fitted eye model and a t
 | R7b | Do single smell channels on one antenna (vinegar DM1 and VA2, the pheromone cVA via DA1, and both) turn the steering neurons toward them? | No. Turns toward the smell 0.0001 for food and 0.0003 for both, below the 0.001 floor and larger than only 18 and 16 of 25 scrambled graphs. The model has no near-side release difference and no electrical synapses, both used by the fly. |
 | R7c | With near-side release added to every graph, do the food channels turn the steering neurons toward the smell? Does food odour strengthen wind-driven steering? | No to both. The turn is 0.00003 for food and 0.00007 for both, smaller than without the rule because the gain rule then picks a lower gain; the gating is −0.00004. All below the 0.001 floor. |
 | SP | In a spiking model (Shiu and others 2024 constants), do the turn and smell results hold? | Turn, yes and again type-level: real and both type-and-column rewires turn, no scrambled graph does. Smell on DNa02, no (+0.07 and −1.18 Hz). Unregistered: DNp15 moves toward food with cVA, +266 Hz, beyond every scrambled graph but matched by the type-level rewires. |
+| SP2 | Registered after SP: on new random numbers, does smell on one side move DNp15 toward it? | Food with cVA, yes: +272 Hz, beyond all 25 scrambled graphs, and both type-and-column rewires do the same (type-level). Food alone, no: +10 Hz, beyond only 21 of 25. |
 | R8 | Does the real graph hold the heading better than each of five random graphs? | Yes. It holds 57 % against −48 % to 33 % for the random graphs, and is higher than every one on all nine views. Graphs keeping each cell's type and side still match it (R6). |
 | L | With a fairer hand-over and a finer gain search, do the looming cells respond to growth? | No. LPLC2 still responds more to a darkening disc than a growing one (37 % prefer growth; the line was 60 %). Looming is closed in this model. |
 | S | Is there any descending neuron whose turn signal a rewire keeping each cell's type and side breaks? | No. Of 384, 45 follow the turn on the real graph; none beats both type-and-side rewires by the 0.15 margin (best 0.06). Random graphs are far below. So the test S2 is not run. |

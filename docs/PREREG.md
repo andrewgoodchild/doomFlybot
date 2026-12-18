@@ -1708,3 +1708,23 @@ it is tested here on new data.
 
 - As SP. Also: DNp15 is the optomotor steering neuron, and a smell signal on it shows the wiring routes odour side
   to it in this model, not that a fly uses it to steer toward odour.
+
+## Stage SP2, as read (2026-12-18)
+
+Task 1734 (2026-12-18, 17:53 to 21:27, shared `gpu` group; slowed by other projects' load), 30 arms, all exit 0.
+`results/sp2_stage.json`, seed 1.
+
+- **Activity check: passes.** Real grey 3.06 Hz, 0.82 % above 100 Hz.
+- **Both (food with cVA) on DNp15: carried, type-level.** Real +272.0 Hz (SE 3.6), larger than all 25 scrambled
+  graphs (largest +63.6). Type-and-column rewires +232.6 (SE 4.2) and +304.3 (SE 2.1), both past 1 Hz and twice
+  their SE. Weights 0.0, signs +0.3. SP gave +265.7.
+- **Food on DNp15: not carried.** Real +10.1 Hz (SE 1.9) has a sign, but is larger than only 21 of 25 scrambled
+  graphs (largest +25.1). Type-and-column −3.0 and −0.9. SP gave +16.3, larger than 22.
+- **As expected** for both (put at four in five); food was put at one in two.
+- **Description:** DNa02 again near zero (food −6.1, SE 2.7; both −0.5); DNa01 0. The turn repeats SP: real turns,
+  no scrambled graph does, type-and-column rewires do.
+- **Reading.** In the spiking model, a one-sided food-and-cVA drive reaches DNp15 on the same side, and that needs
+  only type-level wiring, like the optomotor reflex that runs through the same cell. Food alone does not carry it,
+  so the drive is mostly the cVA (DA1) channel, which this stage did not test alone. DNp15 is a steering neuron
+  for visual course control; this shows the model routes the smell's side to it, not that a fly steers to odour
+  that way. One male fly.

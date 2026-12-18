@@ -197,6 +197,24 @@ cancelled at the registered gain, over nine views (`results/r6_loop.json`).
   comparison was not registered; the registered line asked that no side-scrambling graph hold by motion, and
   the random one does, weakly and unevenly.
 - **The same pattern again:** graphs that keep each cell's type and side do as well as the real one.
+- **Found afterwards (2026-12-18, not registered): the measure hides oscillation.** "Held" uses only the net
+  turn over the drift. Summing the absolute turn tic by tic over the same trials (`ext/runs/r6/*.npz`, fly's
+  sign) shows how much the player swung on the way. Mean over the nine views, in degrees:
+
+  | Graph, gain | Total turn | Net turn |
+  |---|---|---|
+  | Image-shift yardstick, 1 | 168 | 168 |
+  | Real, 1 | 197 | 197 |
+  | **Real, 2 (registered)** | **206** | **151** |
+  | Real, 4 | 504 | 133 |
+  | Type-and-column rewire, 4 | 499 | 285 |
+  | Weights shuffled, 4 | 564 | 113 |
+  | Random, 4 | 508 | 186 |
+
+  At the registered gain the real graph overshoots mildly (206 against 151); at gain 4 every graph that holds
+  does so by swinging back and forth, turning through three to five times its net turn. The signal's lag of about
+  four tics (stage R4) is a likely cause. R6's and R8's "held" figures stand as registered, but they measure where the
+  heading ended, not how steadily it got there. Pointed out in an outside review.
 
 ## Stage R7b: single food and pheromone channels, not carried either
 
@@ -227,6 +245,14 @@ grey. The turn reaches every HS cell (about +470 Hz) and all three steering neur
 noise (+0.07 and −1.18 Hz), so the registered smell lines fail. Unregistered, DNp15 moves toward the smell, strongly
 for food with cVA (+266 Hz, larger than every scrambled graph), and the type-and-column rewires give the same
 (`results/sp_stage.json`).
+
+## Stage SP2: the DNp15 smell signal on new random numbers
+
+Registered after SP from what SP showed, and run again with a fresh seed. Food with cVA on one side drives DNp15 on
+that side by +272 Hz (SE 3.6), beyond all 25 scrambled graphs (largest +64): carried. Both type-and-column rewires
+do the same (+233, +304), so it is type-level. Food alone gives +10 Hz, beyond only 21 of 25: not carried. So in
+the spiking model the side of a cVA-containing odour reaches the optomotor neuron DNp15; the steering neuron
+registered for smell, DNa02, stays near zero (`results/sp2_stage.json`).
 
 ## Stage R8: the real graph against five random graphs
 
