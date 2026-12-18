@@ -1,0 +1,1 @@
+{"run": "v2_r0", "readout": "dn_vpn", "heldout_agree": 0.877356618376662, "last_epoch_agree": 0.877356618376662, "majority_agree": 0.5683667394324271, "copy_prev_agree": 0.6897532579215453, "train_decisions": 130542, "masked": 3564, "noise": 0.0, "fit_s": 35.49908089637756}

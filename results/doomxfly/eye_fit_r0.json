@@ -1,0 +1,1 @@
+{"run": "v2_r0", "readout": "eye", "heldout_agree": 0.878084275980684, "last_epoch_agree": 0.8778858239068599, "majority_agree": 0.5683667394324271, "copy_prev_agree": 0.6897532579215453, "train_decisions": 130542, "masked": 3564, "noise": 0.0, "fit_s": 87.44335579872131}

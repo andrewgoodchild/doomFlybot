@@ -1,0 +1,99 @@
+{
+ "graph_file": "ext/data/graph/edges.npz",
+ "threads": 4,
+ "torch": "2.7.0",
+ "load_before": [
+  55.31103515625,
+  54.4150390625,
+  52.119140625
+ ],
+ "budget_ms_per_frame_step": 21.6,
+ "rows": [
+  {
+   "graph": "real_25.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 1,
+   "ms": 1837.408124934882,
+   "ms_per_frame": 1837.408124934882
+  },
+  {
+   "graph": "real_25.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 1,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "real_25.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 1,
+   "ms": 22.059749928303063,
+   "ms_per_frame": 22.059749928303063
+  },
+  {
+   "graph": "real_25.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 16,
+   "ms": 5950.550250010565,
+   "ms_per_frame": 371.9093906256603
+  },
+  {
+   "graph": "real_25.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 16,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "real_25.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 16,
+   "ms": 113.99924999568611,
+   "ms_per_frame": 7.124953124730382
+  },
+  {
+   "graph": "real_25.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 72,
+   "ms": 9298.528457991779,
+   "ms_per_frame": 129.14622858321914
+  },
+  {
+   "graph": "real_25.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 72,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "real_25.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 72,
+   "skipped": "temporary over 3 GB"
+  }
+ ],
+ "load_after": [
+  85.18896484375,
+  79.29443359375,
+  64.0595703125
+ ],
+ "best": {
+  "real_25.6M": {
+   "graph": "real_25.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 16,
+   "ms": 113.99924999568611,
+   "ms_per_frame": 7.124953124730382
+  }
+ },
+ "meets_budget": {
+  "real_25.6M": true
+ }
+}

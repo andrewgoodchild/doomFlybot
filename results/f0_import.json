@@ -1,0 +1,3363 @@
+{
+ "annotations": {
+  "file": "body-annotations-male-cns-v1.0-minconf-0.5.feather",
+  "bytes": 14483314,
+  "rows": 211577,
+  "columns": {
+   "assignedOlHex1": {
+    "type": "double",
+    "nulls": 187857,
+    "min": 1.0,
+    "max": 36.0
+   },
+   "assignedOlHex2": {
+    "type": "double",
+    "nulls": 187857,
+    "min": 1.0,
+    "max": 39.0
+   },
+   "bodyId": {
+    "type": "int64",
+    "nulls": 0,
+    "min": 10001,
+    "max": 1571825087
+   },
+   "flywireType": {
+    "type": "string",
+    "nulls": 68421,
+    "unique": 8200,
+    "top": [
+     [
+      "None",
+      68421
+     ],
+     [
+      "R1-6",
+      3377
+     ],
+     [
+      "Tm3",
+      2054
+     ],
+     [
+      "T3",
+      1940
+     ],
+     [
+      "T2a",
+      1872
+     ],
+     [
+      "L5",
+      1788
+     ],
+     [
+      "L2",
+      1779
+     ],
+     [
+      "C3",
+      1779
+     ],
+     [
+      "T4c",
+      1778
+     ],
+     [
+      "T1",
+      1777
+     ],
+     [
+      "Tm1",
+      1777
+     ],
+     [
+      "L1",
+      1776
+     ],
+     [
+      "Mi9",
+      1775
+     ],
+     [
+      "Mi1",
+      1773
+     ],
+     [
+      "L3",
+      1772
+     ],
+     [
+      "Mi4",
+      1772
+     ],
+     [
+      "Tm9",
+      1771
+     ],
+     [
+      "L4",
+      1770
+     ],
+     [
+      "Tm2",
+      1766
+     ],
+     [
+      "Tm20",
+      1762
+     ],
+     [
+      "C2",
+      1745
+     ],
+     [
+      "T5c",
+      1720
+     ],
+     [
+      "T5b",
+      1715
+     ],
+     [
+      "T4d",
+      1710
+     ],
+     [
+      "T4b",
+      1690
+     ],
+     [
+      "T4a",
+      1684
+     ],
+     [
+      "KCab",
+      1681
+     ],
+     [
+      "Tm4",
+      1670
+     ],
+     [
+      "T5a",
+      1664
+     ],
+     [
+      "T2",
+      1630
+     ],
+     [
+      "T5d",
+      1620
+     ],
+     [
+      "Tm21",
+      1526
+     ],
+     [
+      "Dm2",
+      1452
+     ],
+     [
+      "Tm27",
+      1367
+     ],
+     [
+      "TmY5a",
+      1364
+     ],
+     [
+      "KCg-m",
+      1346
+     ],
+     [
+      "R8",
+      1329
+     ],
+     [
+      "R7",
+      1300
+     ],
+     [
+      "Dm3p",
+      1204
+     ],
+     [
+      "Mi15",
+      1151
+     ]
+    ]
+   },
+   "group": {
+    "type": "double",
+    "nulls": 64063,
+    "min": 10001.0,
+    "max": 1051058853.0
+   },
+   "instance": {
+    "type": "string",
+    "nulls": 50071,
+    "unique": 23933,
+    "top": [
+     [
+      "None",
+      50071
+     ],
+     [
+      "R1-R6_R",
+      2265
+     ],
+     [
+      "R1-R6_L",
+      1112
+     ],
+     [
+      "Tm3_R",
+      1037
+     ],
+     [
+      "Tm3_L",
+      1017
+     ],
+     [
+      "T3_R",
+      976
+     ],
+     [
+      "T3_L",
+      964
+     ],
+     [
+      "T2a_R",
+      939
+     ],
+     [
+      "T2a_L",
+      933
+     ],
+     [
+      "L5_R",
+      898
+     ],
+     [
+      "T4c_L",
+      895
+     ],
+     [
+      "L2_R",
+      893
+     ],
+     [
+      "T1_R",
+      892
+     ],
+     [
+      "L1_R",
+      892
+     ],
+     [
+      "C3_R",
+      892
+     ],
+     [
+      "L3_R",
+      892
+     ],
+     [
+      "L4_R",
+      891
+     ],
+     [
+      "Tm1_R",
+      890
+     ],
+     [
+      "L5_L",
+      889
+     ],
+     [
+      "Mi9_R",
+      889
+     ],
+     [
+      "Mi4_R",
+      889
+     ],
+     [
+      "C3_L",
+      887
+     ],
+     [
+      "Tm1_L",
+      887
+     ],
+     [
+      "Mi1_R",
+      887
+     ],
+     [
+      "Tm9_R",
+      887
+     ],
+     [
+      "L2_L",
+      886
+     ],
+     [
+      "Mi9_L",
+      886
+     ],
+     [
+      "Mi1_L",
+      886
+     ],
+     [
+      "Tm20_L",
+      886
+     ],
+     [
+      "T1_L",
+      885
+     ],
+     [
+      "L1_L",
+      884
+     ],
+     [
+      "Tm9_L",
+      884
+     ],
+     [
+      "Tm2_L",
+      883
+     ],
+     [
+      "Mi4_L",
+      883
+     ],
+     [
+      "Tm2_R",
+      883
+     ],
+     [
+      "T4c_R",
+      883
+     ],
+     [
+      "L3_L",
+      880
+     ],
+     [
+      "L4_L",
+      879
+     ],
+     [
+      "Tm20_R",
+      876
+     ],
+     [
+      "C2_R",
+      874
+     ]
+    ]
+   },
+   "somaSide": {
+    "type": "string",
+    "nulls": 60851,
+    "unique": 4,
+    "top": [
+     [
+      "L",
+      75215
+     ],
+     [
+      "R",
+      75119
+     ],
+     [
+      "None",
+      60851
+     ],
+     [
+      "M",
+      392
+     ]
+    ]
+   },
+   "statusLabel": {
+    "type": "dictionary<values=string, indices=int8, ordered=1>",
+    "nulls": 887,
+    "unique": 20,
+    "top": [
+     [
+      "Roughly traced",
+      71979
+     ],
+     [
+      "Reviewed",
+      54066
+     ],
+     [
+      "Prelim Roughly traced",
+      36387
+     ],
+     [
+      "Orphan",
+      12075
+     ],
+     [
+      "Glia",
+      11864
+     ],
+     [
+      "Unimportant",
+      10751
+     ],
+     [
+      "Out of scope",
+      4585
+     ],
+     [
+      "Orphan-artifact",
+      2318
+     ],
+     [
+      "RT Hard to trace",
+      2019
+     ],
+     [
+      "0.5assign",
+      1832
+     ],
+     [
+      "Orphan hotknife",
+      1428
+     ],
+     [
+      "None",
+      887
+     ],
+     [
+      "Leaves",
+      528
+     ],
+     [
+      "Anchor",
+      283
+     ],
+     [
+      "Soma Anchor",
+      201
+     ],
+     [
+      "PRT Orphan",
+      140
+     ],
+     [
+      "Hard to trace",
+      104
+     ],
+     [
+      "Sensory Anchor",
+      101
+     ],
+     [
+      "Partially traced",
+      26
+     ],
+     [
+      "RT Orphan",
+      3
+     ]
+    ]
+   },
+   "superclass": {
+    "type": "string",
+    "nulls": 44877,
+    "unique": 28,
+    "top": [
+     [
+      "ol_intrinsic",
+      89403
+     ],
+     [
+      "None",
+      44877
+     ],
+     [
+      "cb_intrinsic",
+      32164
+     ],
+     [
+      "vnc_intrinsic",
+      13161
+     ],
+     [
+      "visual_projection",
+      9201
+     ],
+     [
+      "vnc_sensory",
+      6370
+     ],
+     [
+      "ol_sensory",
+      6098
+     ],
+     [
+      "cb_sensory",
+      4868
+     ],
+     [
+      "ascending_neuron",
+      1846
+     ],
+     [
+      "descending_neuron",
+      1314
+     ],
+     [
+      "vnc_motor",
+      708
+     ],
+     [
+      "visual_centrifugal",
+      563
+     ],
+     [
+      "sensory_ascending",
+      537
+     ],
+     [
+      "cb_motor",
+      107
+     ],
+     [
+      "vnc_efferent",
+      94
+     ],
+     [
+      "cb_endocrine",
+      72
+     ],
+     [
+      "ENS",
+      50
+     ],
+     [
+      "vnc_tbc",
+      38
+     ],
+     [
+      "vnc_sensory_tbc",
+      36
+     ],
+     [
+      "vnc_endocrine",
+      22
+     ],
+     [
+      "cb_sensory_tbc",
+      14
+     ],
+     [
+      "sensory_descending",
+      12
+     ],
+     [
+      "efferent_ascending",
+      8
+     ],
+     [
+      "efferent_descending",
+      4
+     ],
+     [
+      "cb_efferent",
+      4
+     ],
+     [
+      "visual_projection_tbc",
+      2
+     ],
+     [
+      "sensory_ascending_tbc",
+      2
+     ],
+     [
+      "descending_neuron_tbc",
+      2
+     ]
+    ]
+   },
+   "type": {
+    "type": "string",
+    "nulls": 47071,
+    "unique": 11752,
+    "top": [
+     [
+      "None",
+      47071
+     ],
+     [
+      "R1-R6",
+      3377
+     ],
+     [
+      "Tm3",
+      2054
+     ],
+     [
+      "T3",
+      1940
+     ],
+     [
+      "T2a",
+      1872
+     ],
+     [
+      "L5",
+      1787
+     ],
+     [
+      "L2",
+      1779
+     ],
+     [
+      "C3",
+      1779
+     ],
+     [
+      "T4c",
+      1778
+     ],
+     [
+      "T1",
+      1777
+     ],
+     [
+      "Tm1",
+      1777
+     ],
+     [
+      "L1",
+      1776
+     ],
+     [
+      "Mi9",
+      1775
+     ],
+     [
+      "Mi1",
+      1773
+     ],
+     [
+      "L3",
+      1772
+     ],
+     [
+      "Mi4",
+      1772
+     ],
+     [
+      "Tm9",
+      1771
+     ],
+     [
+      "L4",
+      1770
+     ],
+     [
+      "Tm2",
+      1766
+     ],
+     [
+      "Tm20",
+      1762
+     ],
+     [
+      "C2",
+      1745
+     ],
+     [
+      "T5c",
+      1720
+     ],
+     [
+      "T5b",
+      1715
+     ],
+     [
+      "T4d",
+      1709
+     ],
+     [
+      "T4b",
+      1690
+     ],
+     [
+      "T4a",
+      1684
+     ],
+     [
+      "Tm4",
+      1670
+     ],
+     [
+      "T5a",
+      1664
+     ],
+     [
+      "T2",
+      1630
+     ],
+     [
+      "T5d",
+      1620
+     ],
+     [
+      "Tm6",
+      1526
+     ],
+     [
+      "Dm2",
+      1452
+     ],
+     [
+      "TmY18",
+      1367
+     ],
+     [
+      "TmY5a",
+      1364
+     ],
+     [
+      "KCg-m",
+      1342
+     ],
+     [
+      "Dm3a",
+      1204
+     ],
+     [
+      "Mi15",
+      1151
+     ],
+     [
+      "Dm3b",
+      1137
+     ],
+     [
+      "Mi2",
+      986
+     ],
+     [
+      "Tm12",
+      967
+     ]
+    ]
+   },
+   "vfbId": {
+    "type": "string",
+    "nulls": 44891,
+    "unique": 166687,
+    "top": [
+     [
+      "None",
+      44891
+     ],
+     [
+      "VFB_jrmc30my",
+      1
+     ],
+     [
+      "VFB_jrmc1nh6",
+      1
+     ],
+     [
+      "VFB_jrmc074n",
+      1
+     ],
+     [
+      "VFB_jrmc3hk6",
+      1
+     ],
+     [
+      "VFB_jrmc003x",
+      1
+     ],
+     [
+      "VFB_jrmc350s",
+      1
+     ],
+     [
+      "VFB_jrmc30mz",
+      1
+     ],
+     [
+      "VFB_jrmc1nfb",
+      1
+     ],
+     [
+      "VFB_jrmc003v",
+      1
+     ],
+     [
+      "VFB_jrmc2094",
+      1
+     ],
+     [
+      "VFB_jrmc2umm",
+      1
+     ],
+     [
+      "VFB_jrmc2umk",
+      1
+     ],
+     [
+      "VFB_jrmc3fv9",
+      1
+     ],
+     [
+      "VFB_jrmc2cxi",
+      1
+     ],
+     [
+      "VFB_jrmc2ukg",
+      1
+     ],
+     [
+      "VFB_jrmc3fva",
+      1
+     ],
+     [
+      "VFB_jrmc397t",
+      1
+     ],
+     [
+      "VFB_jrmc2umn",
+      1
+     ],
+     [
+      "VFB_jrmc2ukh",
+      1
+     ],
+     [
+      "VFB_jrmc30og",
+      1
+     ],
+     [
+      "VFB_jrmc074m",
+      1
+     ],
+     [
+      "VFB_jrmc1zmu",
+      1
+     ],
+     [
+      "VFB_jrmc02z7",
+      1
+     ],
+     [
+      "VFB_jrmc3hm6",
+      1
+     ],
+     [
+      "VFB_jrmc2tga",
+      1
+     ],
+     [
+      "VFB_jrmc37ye",
+      1
+     ],
+     [
+      "VFB_jrmc2umj",
+      1
+     ],
+     [
+      "VFB_jrmc3jh0",
+      1
+     ],
+     [
+      "VFB_jrmc003p",
+      1
+     ],
+     [
+      "VFB_jrmc02z6",
+      1
+     ],
+     [
+      "VFB_jrmc07cu",
+      1
+     ],
+     [
+      "VFB_jrmc32gj",
+      1
+     ],
+     [
+      "VFB_jrmc1nfz",
+      1
+     ],
+     [
+      "VFB_jrmc0338",
+      1
+     ],
+     [
+      "VFB_jrmc2zyf",
+      1
+     ],
+     [
+      "VFB_jrmc1d25",
+      1
+     ],
+     [
+      "VFB_jrmc37t0",
+      1
+     ],
+     [
+      "VFB_jrmc1us2",
+      1
+     ],
+     [
+      "VFB_jrmc20mj",
+      1
+     ]
+    ]
+   },
+   "hemibrainType": {
+    "type": "string",
+    "nulls": 178658,
+    "unique": 4496,
+    "top": [
+     [
+      "None",
+      178658
+     ],
+     [
+      "KCab-m,KCab-c,KCab-s",
+      1676
+     ],
+     [
+      "KCg-m",
+      1346
+     ],
+     [
+      "MC61,MC64",
+      900
+     ],
+     [
+      "LC12",
+      498
+     ],
+     [
+      "LC17",
+      353
+     ],
+     [
+      "KCa'b'-ap2",
+      291
+     ],
+     [
+      "LC9",
+      261
+     ],
+     [
+      "LLPC2a,LLPC2b,LLPC2c,LLPC2d",
+      250
+     ],
+     [
+      "MC62",
+      248
+     ],
+     [
+      "LLPC1",
+      246
+     ],
+     [
+      "LPC1",
+      221
+     ],
+     [
+      "LLPC3",
+      215
+     ],
+     [
+      "LC18",
+      208
+     ],
+     [
+      "KCg-d",
+      206
+     ],
+     [
+      "KCa'b'-m",
+      205
+     ],
+     [
+      "ORN_DA1",
+      204
+     ],
+     [
+      "KCa'b'-ap1",
+      199
+     ],
+     [
+      "LPLC2",
+      182
+     ],
+     [
+      "LC16",
+      181
+     ],
+     [
+      "LC13",
+      177
+     ],
+     [
+      "Li13",
+      177
+     ],
+     [
+      "LC21",
+      153
+     ],
+     [
+      "LPC2",
+      152
+     ],
+     [
+      "MC66",
+      150
+     ],
+     [
+      "LC11",
+      143
+     ],
+     [
+      "PFNp_b",
+      136
+     ],
+     [
+      "LPLC1",
+      134
+     ],
+     [
+      "ORN_VA1d",
+      132
+     ],
+     [
+      "ORN_VA1v",
+      130
+     ],
+     [
+      "KCab-p",
+      129
+     ],
+     [
+      "LC4",
+      126
+     ],
+     [
+      "LC15",
+      126
+     ],
+     [
+      "LC6",
+      124
+     ],
+     [
+      "LC28a,LC28b",
+      122
+     ],
+     [
+      "Li14",
+      114
+     ],
+     [
+      "ORN_DL3",
+      103
+     ],
+     [
+      "LT71",
+      101
+     ],
+     [
+      "ORN_VL2a",
+      98
+     ],
+     [
+      "LPLC4",
+      97
+     ]
+    ]
+   },
+   "itoleeHl": {
+    "type": "string",
+    "nulls": 173823,
+    "unique": 204,
+    "top": [
+     [
+      "None",
+      173823
+     ],
+     [
+      "putative_primary",
+      3915
+     ],
+     [
+      "MBp3",
+      1038
+     ],
+     [
+      "MBp4",
+      1018
+     ],
+     [
+      "MBp2",
+      1012
+     ],
+     [
+      "MBp1",
+      996
+     ],
+     [
+      "VPNd2",
+      953
+     ],
+     [
+      "VPNd1",
+      529
+     ],
+     [
+      "VLPl1_or_VLPl5",
+      503
+     ],
+     [
+      "EBa1",
+      449
+     ],
+     [
+      "LB3",
+      392
+     ],
+     [
+      "DL1_ventral",
+      380
+     ],
+     [
+      "VPNp&v1_posterior",
+      374
+     ],
+     [
+      "LHp2",
+      369
+     ],
+     [
+      "VLPl&p2_lateral",
+      356
+     ],
+     [
+      "VPNv1",
+      353
+     ],
+     [
+      "DM4_dorsal",
+      349
+     ],
+     [
+      "DL1_dorsal",
+      344
+     ],
+     [
+      "VPNd3",
+      343
+     ],
+     [
+      "ALl1_ventral",
+      318
+     ],
+     [
+      "SMPad2",
+      317
+     ],
+     [
+      "VLPl2_medial",
+      310
+     ],
+     [
+      "DM6_posterior",
+      306
+     ],
+     [
+      "VPNp3",
+      296
+     ],
+     [
+      "SMPad1",
+      279
+     ],
+     [
+      "MD3",
+      271
+     ],
+     [
+      "SLPpl1",
+      262
+     ],
+     [
+      "MX3",
+      250
+     ],
+     [
+      "ALl1_dorsal",
+      238
+     ],
+     [
+      "VLPa2",
+      238
+     ],
+     [
+      "VLPl&p1_posterior",
+      230
+     ],
+     [
+      "SLPa&l1_lateral",
+      229
+     ],
+     [
+      "SLPa&l1_anterior",
+      222
+     ],
+     [
+      "DM3_CX_p",
+      216
+     ],
+     [
+      "VLPp&l1_anterior",
+      215
+     ],
+     [
+      "VLPl&d1_lateral",
+      213
+     ],
+     [
+      "AOTUv3_dorsal",
+      212
+     ],
+     [
+      "DM2_CX_p",
+      211
+     ],
+     [
+      "VLPd&p1_posterior",
+      210
+     ],
+     [
+      "no_lineage",
+      208
+     ]
+    ]
+   },
+   "supertype": {
+    "type": "string",
+    "nulls": 177481,
+    "unique": 1926,
+    "top": [
+     [
+      "None",
+      177481
+     ],
+     [
+      "11862",
+      1810
+     ],
+     [
+      "14292",
+      1346
+     ],
+     [
+      "17488",
+      695
+     ],
+     [
+      "12783",
+      674
+     ],
+     [
+      "11512",
+      619
+     ],
+     [
+      "13253",
+      353
+     ],
+     [
+      "14631",
+      338
+     ],
+     [
+      "11119",
+      303
+     ],
+     [
+      "10573",
+      275
+     ],
+     [
+      "11372",
+      261
+     ],
+     [
+      "15260",
+      208
+     ],
+     [
+      "19102",
+      206
+     ],
+     [
+      "11498",
+      185
+     ],
+     [
+      "20297",
+      182
+     ],
+     [
+      "16916",
+      180
+     ],
+     [
+      "12156",
+      177
+     ],
+     [
+      "13195",
+      174
+     ],
+     [
+      "15054",
+      172
+     ],
+     [
+      "16115",
+      153
+     ],
+     [
+      "20345",
+      149
+     ],
+     [
+      "41385",
+      147
+     ],
+     [
+      "23643",
+      144
+     ],
+     [
+      "11747",
+      143
+     ],
+     [
+      "12911",
+      135
+     ],
+     [
+      "12052",
+      134
+     ],
+     [
+      "18681",
+      134
+     ],
+     [
+      "27502",
+      130
+     ],
+     [
+      "18842",
+      124
+     ],
+     [
+      "14828",
+      119
+     ],
+     [
+      "23155",
+      115
+     ],
+     [
+      "68360",
+      114
+     ],
+     [
+      "14591",
+      106
+     ],
+     [
+      "14798",
+      103
+     ],
+     [
+      "11683",
+      102
+     ],
+     [
+      "18638",
+      102
+     ],
+     [
+      "13333",
+      101
+     ],
+     [
+      "14897",
+      100
+     ],
+     [
+      "18105",
+      100
+     ],
+     [
+      "14474",
+      98
+     ]
+    ]
+   },
+   "birthtime": {
+    "type": "string",
+    "nulls": 203673,
+    "unique": 3,
+    "top": [
+     [
+      "None",
+      203673
+     ],
+     [
+      "early",
+      7891
+     ],
+     [
+      "late",
+      13
+     ]
+    ]
+   },
+   "mancBodyid": {
+    "type": "double",
+    "nulls": 192862,
+    "min": 10000.0,
+    "max": 53613193093.0
+   },
+   "mancGroup": {
+    "type": "double",
+    "nulls": 197023,
+    "min": 10000.0,
+    "max": 228406.0
+   },
+   "mancType": {
+    "type": "string",
+    "nulls": 188833,
+    "unique": 3894,
+    "top": [
+     [
+      "None",
+      188833
+     ],
+     [
+      "SNch05",
+      289
+     ],
+     [
+      "SNta29",
+      261
+     ],
+     [
+      "SNta02,SNta09",
+      241
+     ],
+     [
+      "SNta37",
+      228
+     ],
+     [
+      "SNxx03",
+      186
+     ],
+     [
+      "SNta20",
+      155
+     ],
+     [
+      "SNxx04",
+      130
+     ],
+     [
+      "SNta38",
+      122
+     ],
+     [
+      "SNta21",
+      117
+     ],
+     [
+      "SNxxxx",
+      109
+     ],
+     [
+      "SNch06",
+      99
+     ],
+     [
+      "SNch12",
+      97
+     ],
+     [
+      "SNch02",
+      96
+     ],
+     [
+      "SNch03",
+      96
+     ],
+     [
+      "SNta04",
+      83
+     ],
+     [
+      "SNch10",
+      81
+     ],
+     [
+      "SNppxx",
+      80
+     ],
+     [
+      "SNta42",
+      77
+     ],
+     [
+      "SNta31",
+      77
+     ],
+     [
+      "SApp09,SApp22",
+      74
+     ],
+     [
+      "SNta28",
+      74
+     ],
+     [
+      "SNta43",
+      73
+     ],
+     [
+      "SNxx33",
+      72
+     ],
+     [
+      "SNch09",
+      69
+     ],
+     [
+      "SNta11",
+      67
+     ],
+     [
+      "SNxx14",
+      66
+     ],
+     [
+      "SNta30",
+      65
+     ],
+     [
+      "SNta25",
+      63
+     ],
+     [
+      "SNpp50",
+      62
+     ],
+     [
+      "SNch07",
+      62
+     ],
+     [
+      "SNta18",
+      55
+     ],
+     [
+      "SNta34",
+      54
+     ],
+     [
+      "SNta41",
+      54
+     ],
+     [
+      "SAch01",
+      53
+     ],
+     [
+      "SNta32",
+      53
+     ],
+     [
+      "SNpp45",
+      53
+     ],
+     [
+      "SNta04,SNta11",
+      53
+     ],
+     [
+      "SNta40",
+      50
+     ],
+     [
+      "SApp08",
+      47
+     ]
+    ]
+   },
+   "subclass": {
+    "type": "string",
+    "nulls": 189647,
+    "unique": 50,
+    "top": [
+     [
+      "None",
+      189647
+     ],
+     [
+      "BI",
+      3336
+     ],
+     [
+      "IR",
+      3048
+     ],
+     [
+      "mechanosensory bristle",
+      2206
+     ],
+     [
+      "BR",
+      1883
+     ],
+     [
+      "BA",
+      1336
+     ],
+     [
+      "abdomen",
+      1145
+     ],
+     [
+      "CR",
+      1039
+     ],
+     [
+      "leg",
+      873
+     ],
+     [
+      "II",
+      838
+     ],
+     [
+      "leg bristle",
+      768
+     ],
+     [
+      "wind_gravity",
+      475
+     ],
+     [
+      "xn",
+      441
+     ],
+     [
+      "campaniform sensilla",
+      426
+     ],
+     [
+      "chordotonal organ",
+      425
+     ],
+     [
+      "wing bristle",
+      385
+     ],
+     [
+      "ut",
+      276
+     ],
+     [
+      "xl",
+      275
+     ],
+     [
+      "fl",
+      250
+     ],
+     [
+      "ad",
+      241
+     ],
+     [
+      "notum",
+      230
+     ],
+     [
+      "haltere",
+      205
+     ],
+     [
+      "labellar bristle",
+      163
+     ],
+     [
+      "CA",
+      160
+     ],
+     [
+      "CI",
+      134
+     ],
+     [
+      "hl",
+      132
+     ],
+     [
+      "IA",
+      129
+     ],
+     [
+      "ml",
+      118
+     ],
+     [
+      "auditory",
+      115
+     ],
+     [
+      "hair plate",
+      113
+     ],
+     [
+      "nt",
+      108
+     ],
+     [
+      "pharyngeal sensillum",
+      87
+     ],
+     [
+      "taste bristle",
+      70
+     ],
+     [
+      "pm",
+      67
+     ],
+     [
+      "wm",
+      67
+     ],
+     [
+      "grooming",
+      65
+     ],
+     [
+      "taste peg",
+      60
+     ],
+     [
+      "wing",
+      46
+     ],
+     [
+      "nm",
+      44
+     ],
+     [
+      "lt",
+      31
+     ]
+    ]
+   },
+   "synonyms": {
+    "type": "string",
+    "nulls": 207622,
+    "unique": 281,
+    "top": [
+     [
+      "None",
+      207622
+     ],
+     [
+      "Cachero 2010: aSP-a; Yu 2010: aSP2",
+      220
+     ],
+     [
+      "Cachero 2010: aSP-d; Yu 2010: aSP13",
+      217
+     ],
+     [
+      "Cachero 2010: aDT-b; Yu 2010: aDT2",
+      214
+     ],
+     [
+      "Cachero 2010: pSP-b; Yu 2010: pSP2/3",
+      159
+     ],
+     [
+      "Cachero 2010: aIP-b",
+      153
+     ],
+     [
+      "Cachero 2010: aSP-j; Yu 2010: aSP12",
+      116
+     ],
+     [
+      "Cachero 2010: pIP-e; Yu 2010: pIP5",
+      102
+     ],
+     [
+      "Cachero 2010: pMP-a; Yu 2010: pMP5",
+      102
+     ],
+     [
+      "Cachero 2010: aDT-h; Yu 2010: aDT6",
+      89
+     ],
+     [
+      "Cachero 2010: aSP-i; Yu 2010: aSP11",
+      85
+     ],
+     [
+      "Cachero 2010: aIP-g; Yu 2010: pIP6",
+      83
+     ],
+     [
+      "Lee 2002, Rideout 2010, Nojima 2021: pC1; Cachero 2010: pMP-e; Yu 2010: pMP4",
+      80
+     ],
+     [
+      "Lee 2002, Rideout 2010: pC2; Robinett 2010, Nojima 2021: pC2m",
+      78
+     ],
+     [
+      "Cachero 2010: aIP-f; Yu 2010: pMP7",
+      71
+     ],
+     [
+      "Cachero 2010: aIP-a",
+      70
+     ],
+     [
+      "Cachero 2010: aDT-a; Yu 2010: aDT3",
+      66
+     ],
+     [
+      "Cachero 2010: aSP-f; Yu 2010: aSP5; Ruta 2010: DC1",
+      66
+     ],
+     [
+      "Cachero 2010: aSP-k; Yu 2010: aSP8",
+      59
+     ],
+     [
+      "Wang 2020a: pMP1; Rideout 2010: pC3; Zhou 2014: pCd; Nojima 2021: pCd-1; Allen 2025: pMP-z",
+      57
+     ],
+     [
+      "Cachero 2010: aIP-e; Yu 2010: aSP9; Ruta 2010: LC2",
+      57
+     ],
+     [
+      "Cachero 2010: aDT-g; Yu 2010: aDT5",
+      56
+     ],
+     [
+      "Lee 2002, Rideout 2010, Nojima 2021: pC1",
+      56
+     ],
+     [
+      "Cachero 2010: pIP-b; Yu 2010: pIP8",
+      54
+     ],
+     [
+      "Cachero 2010: aDT-f",
+      53
+     ],
+     [
+      "Cachero 2010: aIP-c; Yu 2010: aIP1/aIP4/aSP10",
+      52
+     ],
+     [
+      "Cachero 2010: aSP-b; Yu 2010: aSP1",
+      49
+     ],
+     [
+      "Cachero 2010: vPr-k",
+      48
+     ],
+     [
+      "Cachero 2010: aDT-e",
+      47
+     ],
+     [
+      "Cachero 2010: aDT-d",
+      37
+     ],
+     [
+      "Cachero 2010: pIP-e; Yu 2010: pIP5; Nojima 2021: pC2l",
+      37
+     ],
+     [
+      "mAL",
+      36
+     ],
+     [
+      "Cachero 2010: pSG-b",
+      36
+     ],
+     [
+      "Cachero 2010: vPr-l",
+      36
+     ],
+     [
+      "Kimura 2008, Kohatsu 2010: P2b; Cachero 2010: pIP-a; Yu 2010: pIP1",
+      33
+     ],
+     [
+      "Cachero 2010: aSP-m",
+      32
+     ],
+     [
+      "Cachero 2010: vPr-g",
+      32
+     ],
+     [
+      "Cachero 2010: pIP-e;Yu 2010: pIP5",
+      29
+     ],
+     [
+      "Cachero 2010: pIP-c; Yu 2010: pIP7",
+      29
+     ],
+     [
+      "Cachero 2010: aIP-h",
+      28
+     ]
+    ]
+   },
+   "class": {
+    "type": "string",
+    "nulls": 185064,
+    "unique": 22,
+    "top": [
+     [
+      "None",
+      185064
+     ],
+     [
+      "visual",
+      6091
+     ],
+     [
+      "Kenyon_Cell",
+      4064
+     ],
+     [
+      "CX",
+      2950
+     ],
+     [
+      "olfactory",
+      2639
+     ],
+     [
+      "mechanosensory_tactile",
+      2558
+     ],
+     [
+      "mechanosensory",
+      1733
+     ],
+     [
+      "unknown_sensory",
+      1712
+     ],
+     [
+      "mechanosensory_proprioceptive",
+      1454
+     ],
+     [
+      "gustatory",
+      1428
+     ],
+     [
+      "ALPN",
+      686
+     ],
+     [
+      "ALLN",
+      420
+     ],
+     [
+      "DAN",
+      340
+     ],
+     [
+      "ol_bilateral",
+      116
+     ],
+     [
+      "MBON",
+      97
+     ],
+     [
+      "hygrosensory",
+      66
+     ],
+     [
+      "chemosensory",
+      58
+     ],
+     [
+      "SEZPN",
+      27
+     ],
+     [
+      "thermosensory",
+      25
+     ],
+     [
+      "ALIN",
+      24
+     ],
+     [
+      "ALON",
+      14
+     ],
+     [
+      "mechanosensory_tbc",
+      11
+     ]
+    ]
+   },
+   "rootSide": {
+    "type": "string",
+    "nulls": 193638,
+    "unique": 4,
+    "top": [
+     [
+      "None",
+      193638
+     ],
+     [
+      "R",
+      9723
+     ],
+     [
+      "L",
+      7802
+     ],
+     [
+      "unknown",
+      414
+     ]
+    ]
+   },
+   "somaNeuromere": {
+    "type": "string",
+    "nulls": 189757,
+    "unique": 22,
+    "top": [
+     [
+      "None",
+      189757
+     ],
+     [
+      "T2",
+      5076
+     ],
+     [
+      "T1",
+      4296
+     ],
+     [
+      "T3",
+      3976
+     ],
+     [
+      "CG",
+      2401
+     ],
+     [
+      "LB",
+      1313
+     ],
+     [
+      "A1",
+      933
+     ],
+     [
+      "TC",
+      729
+     ],
+     [
+      "DC",
+      568
+     ],
+     [
+      "MX",
+      500
+     ],
+     [
+      "MD",
+      372
+     ],
+     [
+      "A2",
+      273
+     ],
+     [
+      "A3",
+      241
+     ],
+     [
+      "A4",
+      212
+     ],
+     [
+      "A8",
+      198
+     ],
+     [
+      "A5",
+      179
+     ],
+     [
+      "A6",
+      164
+     ],
+     [
+      "A9",
+      143
+     ],
+     [
+      "A7",
+      116
+     ],
+     [
+      "GNG",
+      89
+     ],
+     [
+      "A10",
+      39
+     ],
+     [
+      "NA",
+      2
+     ]
+    ]
+   },
+   "trumanHl": {
+    "type": "string",
+    "nulls": 191824,
+    "unique": 77,
+    "top": [
+     [
+      "None",
+      191824
+     ],
+     [
+      "TBD",
+      1604
+     ],
+     [
+      "07B",
+      954
+     ],
+     [
+      "20A.22A",
+      817
+     ],
+     [
+      "19A",
+      642
+     ],
+     [
+      "06A",
+      611
+     ],
+     [
+      "03A",
+      580
+     ],
+     [
+      "19B",
+      570
+     ],
+     [
+      "04B",
+      568
+     ],
+     [
+      "12B",
+      560
+     ],
+     [
+      "09A",
+      551
+     ],
+     [
+      "12A",
+      535
+     ],
+     [
+      "14A",
+      518
+     ],
+     [
+      "16B",
+      518
+     ],
+     [
+      "08B",
+      505
+     ],
+     [
+      "03B",
+      503
+     ],
+     [
+      "01B",
+      501
+     ],
+     [
+      "23B",
+      492
+     ],
+     [
+      "10B",
+      455
+     ],
+     [
+      "13B",
+      455
+     ],
+     [
+      "06B",
+      447
+     ],
+     [
+      "13A",
+      435
+     ],
+     [
+      "21A",
+      419
+     ],
+     [
+      "01A",
+      399
+     ],
+     [
+      "17A",
+      387
+     ],
+     [
+      "08B_put2",
+      352
+     ],
+     [
+      "08A",
+      352
+     ],
+     [
+      "05B",
+      351
+     ],
+     [
+      "09B_put1",
+      316
+     ],
+     [
+      "02A",
+      307
+     ],
+     [
+      "00A",
+      297
+     ],
+     [
+      "09A_put1",
+      240
+     ],
+     [
+      "09B",
+      227
+     ],
+     [
+      "11A",
+      207
+     ],
+     [
+      "03A_put1",
+      204
+     ],
+     [
+      "03B_put1",
+      186
+     ],
+     [
+      "18B",
+      184
+     ],
+     [
+      "27X_put1",
+      177
+     ],
+     [
+      "02A_put2",
+      176
+     ],
+     [
+      "13A_put1",
+      175
+     ]
+    ]
+   },
+   "dimorphism": {
+    "type": "string",
+    "nulls": 209209,
+    "unique": 5,
+    "top": [
+     [
+      "None",
+      209209
+     ],
+     [
+      "male-specific",
+      1258
+     ],
+     [
+      "sexually dimorphic",
+      771
+     ],
+     [
+      "potentially sexually dimorphic",
+      177
+     ],
+     [
+      "potentially male-specific",
+      162
+     ]
+    ]
+   },
+   "matchingNotes": {
+    "type": "string",
+    "nulls": 208152,
+    "unique": 278,
+    "top": [
+     [
+      "None",
+      208152
+     ],
+     [
+      "reconstruction state mcns",
+      786
+     ],
+     [
+      "the male dendrites have an extra layer of arborisation in layer 3 of the ME, and also more arborisation in the LP",
+      372
+     ],
+     [
+      "RN counts variable across datasets",
+      248
+     ],
+     [
+      "reconstruction state mcns; hemiORN_R",
+      213
+     ],
+     [
+      "reconstruction state mcns; hemiORN_L",
+      149
+     ],
+     [
+      "biological variability mcns",
+      106
+     ],
+     [
+      "RN counts variable across datasets; hemiORN_R",
+      92
+     ],
+     [
+      "reconstruction state mcns; axon only on R AL",
+      85
+     ],
+     [
+      "difference in number flywire",
+      71
+     ],
+     [
+      "too sparse to match in brain",
+      58
+     ],
+     [
+      "reconstruction state mcns; axon only on L AL",
+      53
+     ],
+     [
+      "RN counts variable across datasets; axon only on R AL",
+      52
+     ],
+     [
+      "difference in morphology",
+      32
+     ],
+     [
+      "RN counts variable across datasets; hemiORN_L",
+      32
+     ],
+     [
+      "biological variability",
+      30
+     ],
+     [
+      "outlier, double tract across comissure.",
+      27
+     ],
+     [
+      "no match in flywire, possibly related to reconstruction issues",
+      26
+     ],
+     [
+      "ventrally projecting axonal arbors mcns",
+      25
+     ],
+     [
+      "biological variability mcns; not clear what subtype label it should have. 3 groups indicated by group.",
+      23
+     ],
+     [
+      "An extra dorsal branch is present in some fw neurons, but only seen in a few, so not considered a dimorphism.",
+      22
+     ],
+     [
+      "posterior axonal projection in mcns",
+      20
+     ],
+     [
+      "3 groups in type.",
+      19
+     ],
+     [
+      "extended ventrolateral projections mcns",
+      18
+     ],
+     [
+      "reconstruction state mcns; hemiORN_R.",
+      17
+     ],
+     [
+      "extensive medial and dorsal axon branching mcns",
+      15
+     ],
+     [
+      "mcns more extensive in dendrites and axons",
+      15
+     ],
+     [
+      "ventro medial axonal projections fw",
+      15
+     ],
+     [
+      "closest types in female: SMP003, SMP005",
+      12
+     ],
+     [
+      "biological variability - not bilaterally consistent",
+      12
+     ],
+     [
+      "subtypes, if exist, not completely clear, see flywire_type.",
+      12
+     ],
+     [
+      "A few fw neurons send a branch more dorsally compared to mcns; however, most fw neurons do not, so they are not currently considered dimorphic.",
+      12
+     ],
+     [
+      "difference in number mcns",
+      12
+     ],
+     [
+      "more ventral, posterior branching mcns",
+      11
+     ],
+     [
+      "several groups in type. MANC types DNxn116 (one hemisphere), DNxn109 and their closest match DNxn115 are variable. Not possible to assigna whole MANC type to these neurons.",
+      11
+     ],
+     [
+      "extended dorsal branching mcns",
+      10
+     ],
+     [
+      "some extended branching in fw brain but may be biological variability",
+      10
+     ],
+     [
+      "additional lateral branching mcns",
+      10
+     ],
+     [
+      "difference in number",
+      9
+     ],
+     [
+      "biological variability flywire",
+      9
+     ]
+    ]
+   },
+   "entryNerve": {
+    "type": "string",
+    "nulls": 199742,
+    "unique": 22,
+    "top": [
+     [
+      "None",
+      199742
+     ],
+     [
+      "AN",
+      3332
+     ],
+     [
+      "MetaLN",
+      1522
+     ],
+     [
+      "MxLbN",
+      1410
+     ],
+     [
+      "MesoLN",
+      1403
+     ],
+     [
+      "ADMN",
+      1000
+     ],
+     [
+      "ProLN",
+      992
+     ],
+     [
+      "AbN4",
+      617
+     ],
+     [
+      "DMetaN",
+      439
+     ],
+     [
+      "PDMN",
+      282
+     ],
+     [
+      "AbN3",
+      234
+     ],
+     [
+      "AbNT",
+      213
+     ],
+     [
+      "AbN2",
+      88
+     ],
+     [
+      "aPhN",
+      80
+     ],
+     [
+      "PhN",
+      47
+     ],
+     [
+      "ON",
+      39
+     ],
+     [
+      "PrN",
+      37
+     ],
+     [
+      "ProCN",
+      37
+     ],
+     [
+      "DProN",
+      32
+     ],
+     [
+      "VProN",
+      19
+     ],
+     [
+      "ProAN",
+      10
+     ],
+     [
+      "AbN1",
+      2
+     ]
+    ]
+   },
+   "mancSerial": {
+    "type": "double",
+    "nulls": 206155,
+    "min": 10004.0,
+    "max": 31250.0
+   },
+   "mcnsSerial": {
+    "type": "double",
+    "nulls": 207632,
+    "min": 10041.0,
+    "max": 909045.0
+   },
+   "serialMotif": {
+    "type": "string",
+    "nulls": 210675,
+    "unique": 9,
+    "top": [
+     [
+      "None",
+      210675
+     ],
+     [
+      "cns convergent",
+      341
+     ],
+     [
+      "cns tiling",
+      240
+     ],
+     [
+      "vnc convergent",
+      180
+     ],
+     [
+      "independent",
+      44
+     ],
+     [
+      "brain convergent",
+      42
+     ],
+     [
+      "sequential",
+      38
+     ],
+     [
+      "complex",
+      11
+     ],
+     [
+      "centripetal",
+      6
+     ]
+    ]
+   },
+   "fruDsx": {
+    "type": "string",
+    "nulls": 206565,
+    "unique": 7,
+    "top": [
+     [
+      "None",
+      206565
+     ],
+     [
+      "fru_high",
+      2611
+     ],
+     [
+      "fru_low",
+      1989
+     ],
+     [
+      "coexpress_high",
+      193
+     ],
+     [
+      "dsx_high",
+      138
+     ],
+     [
+      "coexpress_low",
+      65
+     ],
+     [
+      "dsx_low",
+      16
+     ]
+    ]
+   },
+   "exitNerve": {
+    "type": "string",
+    "nulls": 210572,
+    "unique": 29,
+    "top": [
+     [
+      "None",
+      210572
+     ],
+     [
+      "MetaLN",
+      123
+     ],
+     [
+      "MesoLN",
+      117
+     ],
+     [
+      "AbNT",
+      102
+     ],
+     [
+      "AbN4",
+      98
+     ],
+     [
+      "ProLN",
+      82
+     ],
+     [
+      "NCC",
+      71
+     ],
+     [
+      "AbN2",
+      53
+     ],
+     [
+      "PhN",
+      42
+     ],
+     [
+      "AbN3",
+      35
+     ],
+     [
+      "DProN",
+      33
+     ],
+     [
+      "ADMN",
+      32
+     ],
+     [
+      "AbN1",
+      31
+     ],
+     [
+      "MxLbN",
+      26
+     ],
+     [
+      "CvN",
+      25
+     ],
+     [
+      "ProAN",
+      24
+     ],
+     [
+      "VProN",
+      22
+     ],
+     [
+      "MesoAN",
+      19
+     ],
+     [
+      "PDMNa",
+      18
+     ],
+     [
+      "AN",
+      15
+     ],
+     [
+      "ON",
+      9
+     ],
+     [
+      "PDMNp",
+      6
+     ],
+     [
+      "DMetaN",
+      6
+     ],
+     [
+      "TBD",
+      6
+     ],
+     [
+      "PDMN",
+      3
+     ],
+     [
+      "ADMN,MesoAN",
+      3
+     ],
+     [
+      "ADMN,DMetaN",
+      2
+     ],
+     [
+      "AbNT_L,AbNT",
+      1
+     ],
+     [
+      "AbNT,AbN4",
+      1
+     ]
+    ]
+   },
+   "receptorType": {
+    "type": "string",
+    "nulls": 210825,
+    "unique": 4,
+    "top": [
+     [
+      "None",
+      210825
+     ],
+     [
+      "putative_ppk23",
+      269
+     ],
+     [
+      "putative_ppk25",
+      257
+     ],
+     [
+      "putative_IR52b",
+      226
+     ]
+    ]
+   },
+   "somaLocation": {
+    "type": "list<item: int64>",
+    "nulls": 69796
+   },
+   "tosomaLocation": {
+    "type": "list<item: int64>",
+    "nulls": 210582
+   },
+   "status": {
+    "type": "string",
+    "nulls": 5472,
+    "unique": 7,
+    "top": [
+     [
+      "Traced",
+      165122
+     ],
+     [
+      "Orphan",
+      15925
+     ],
+     [
+      "Glia",
+      11864
+     ],
+     [
+      "Unimportant",
+      10751
+     ],
+     [
+      "None",
+      5472
+     ],
+     [
+      "Assign",
+      1832
+     ],
+     [
+      "Anchor",
+      611
+     ]
+    ]
+   }
+  }
+ },
+ "transmitters": {
+  "file": "body-neurotransmitters-male-cns-v1.0.feather",
+  "bytes": 43282834,
+  "rows": 1835518,
+  "columns": {
+   "body": {
+    "type": "int64",
+    "nulls": 0,
+    "min": 10001,
+    "max": 1571862184
+   },
+   "cell_type": {
+    "type": "string",
+    "nulls": 1671072,
+    "unique": 11752,
+    "top": [
+     [
+      "None",
+      1671072
+     ],
+     [
+      "R1-R6",
+      3377
+     ],
+     [
+      "Tm3",
+      2054
+     ],
+     [
+      "T3",
+      1940
+     ],
+     [
+      "T2a",
+      1871
+     ],
+     [
+      "L5",
+      1787
+     ],
+     [
+      "L2",
+      1779
+     ],
+     [
+      "C3",
+      1779
+     ],
+     [
+      "T4c",
+      1778
+     ],
+     [
+      "T1",
+      1777
+     ],
+     [
+      "Tm1",
+      1777
+     ],
+     [
+      "L1",
+      1776
+     ],
+     [
+      "Mi9",
+      1775
+     ],
+     [
+      "Mi1",
+      1773
+     ],
+     [
+      "L3",
+      1772
+     ],
+     [
+      "Mi4",
+      1772
+     ],
+     [
+      "Tm9",
+      1771
+     ],
+     [
+      "L4",
+      1770
+     ],
+     [
+      "Tm2",
+      1766
+     ],
+     [
+      "Tm20",
+      1762
+     ],
+     [
+      "C2",
+      1745
+     ],
+     [
+      "T5c",
+      1720
+     ],
+     [
+      "T5b",
+      1715
+     ],
+     [
+      "T4d",
+      1709
+     ],
+     [
+      "T4b",
+      1690
+     ],
+     [
+      "T4a",
+      1684
+     ],
+     [
+      "Tm4",
+      1670
+     ],
+     [
+      "T5a",
+      1664
+     ],
+     [
+      "T2",
+      1630
+     ],
+     [
+      "T5d",
+      1620
+     ],
+     [
+      "Tm6",
+      1526
+     ],
+     [
+      "Dm2",
+      1452
+     ],
+     [
+      "TmY18",
+      1367
+     ],
+     [
+      "TmY5a",
+      1364
+     ],
+     [
+      "KCg-m",
+      1342
+     ],
+     [
+      "Dm3a",
+      1204
+     ],
+     [
+      "Mi15",
+      1151
+     ],
+     [
+      "Dm3b",
+      1137
+     ],
+     [
+      "Mi2",
+      986
+     ],
+     [
+      "Tm12",
+      967
+     ]
+    ]
+   },
+   "total_nt_predictions": {
+    "type": "int32",
+    "nulls": 0,
+    "min": 0,
+    "max": 31347
+   },
+   "predicted_nt_confidence": {
+    "type": "double",
+    "nulls": 857,
+    "min": 0.1868583281637717,
+    "max": 0.9753679521334674
+   },
+   "predicted_nt": {
+    "type": "string",
+    "nulls": 0,
+    "unique": 8,
+    "top": [
+     [
+      "unclear",
+      1684226
+     ],
+     [
+      "acetylcholine",
+      95420
+     ],
+     [
+      "glutamate",
+      28199
+     ],
+     [
+      "gaba",
+      20358
+     ],
+     [
+      "dopamine",
+      4447
+     ],
+     [
+      "histamine",
+      2259
+     ],
+     [
+      "serotonin",
+      483
+     ],
+     [
+      "octopamine",
+      126
+     ]
+    ]
+   },
+   "ground_truth": {
+    "type": "string",
+    "nulls": 1750034,
+    "unique": 8,
+    "top": [
+     [
+      "None",
+      1750034
+     ],
+     [
+      "acetylcholine",
+      52779
+     ],
+     [
+      "glutamate",
+      14397
+     ],
+     [
+      "gaba",
+      13150
+     ],
+     [
+      "histamine",
+      4683
+     ],
+     [
+      "dopamine",
+      380
+     ],
+     [
+      "octopamine",
+      51
+     ],
+     [
+      "serotonin",
+      44
+     ]
+    ]
+   },
+   "celltype_total_nt_predictions": {
+    "type": "int32",
+    "nulls": 0,
+    "min": 0,
+    "max": 564852
+   },
+   "celltype_predicted_nt": {
+    "type": "string",
+    "nulls": 0,
+    "unique": 8,
+    "top": [
+     [
+      "unclear",
+      1673617
+     ],
+     [
+      "acetylcholine",
+      98512
+     ],
+     [
+      "glutamate",
+      29016
+     ],
+     [
+      "gaba",
+      21483
+     ],
+     [
+      "histamine",
+      7969
+     ],
+     [
+      "dopamine",
+      4448
+     ],
+     [
+      "serotonin",
+      386
+     ],
+     [
+      "octopamine",
+      87
+     ]
+    ]
+   },
+   "celltype_predicted_nt_confidence": {
+    "type": "double",
+    "nulls": 1671073,
+    "min": 0.19569200741553083,
+    "max": 0.9753679521334673
+   },
+   "consensus_nt": {
+    "type": "string",
+    "nulls": 0,
+    "unique": 8,
+    "top": [
+     [
+      "unclear",
+      1671117
+     ],
+     [
+      "acetylcholine",
+      104193
+     ],
+     [
+      "glutamate",
+      29443
+     ],
+     [
+      "gaba",
+      22196
+     ],
+     [
+      "histamine",
+      8024
+     ],
+     [
+      "dopamine",
+      396
+     ],
+     [
+      "octopamine",
+      101
+     ],
+     [
+      "serotonin",
+      48
+     ]
+    ]
+   }
+  }
+ },
+ "weights": {
+  "file": "connectome-weights-male-cns-v1.0-minconf-0.5.feather",
+  "bytes": 1051241946,
+  "rows": 151856684,
+  "columns": {
+   "body_pre": {
+    "type": "int64",
+    "min": 10001,
+    "max": 1571862184,
+    "unique": 1834661
+   },
+   "body_post": {
+    "type": "int64",
+    "min": 10001,
+    "max": 1571863634,
+    "unique": 87576984
+   },
+   "weight": {
+    "type": "int64",
+    "min": 1,
+    "max": 2591,
+    "quantiles": {
+     "0.5": 1.0,
+     "0.9": 3.0,
+     "0.99": 15.0,
+     "0.999": 61.0
+    },
+    "sum": 311833243,
+    "at_least": {
+     "1": 151856684,
+     "2": 57670765,
+     "3": 23014406,
+     "5": 7622864,
+     "10": 2799910,
+     "20": 1068256
+    }
+   }
+  }
+ },
+ "cell_types_by_column": {
+  "flywireType": {
+   "R1-R6": 3377,
+   "L1": 1776,
+   "L2": 1779,
+   "L3": 1772,
+   "Mi1": 1773,
+   "Tm1": 1777,
+   "T4": 6862,
+   "T5": 6719,
+   "LPLC2": 185,
+   "LC4": 126,
+   "DNp01": 2,
+   "descending (DN*)": 1340
+  },
+  "instance": {
+   "descending (DN*)": 1342
+  },
+  "type": {
+   "L1": 1776,
+   "L2": 1779,
+   "L3": 1772,
+   "Mi1": 1773,
+   "Tm1": 1777,
+   "T4": 6861,
+   "T5": 6719,
+   "LPLC2": 185,
+   "LC4": 126,
+   "DNp01": 2,
+   "descending (DN*)": 1342
+  },
+  "hemibrainType": {
+   "LPLC2": 182,
+   "LC4": 126,
+   "descending (DN*)": 150
+  },
+  "mancType": {
+   "DNp01": 2,
+   "descending (DN*)": 1294
+  },
+  "matchingNotes": {
+   "descending (DN*)": 4
+  }
+ },
+ "columns_that_look_like_eye_coordinates": [
+  "assignedOlHex1",
+  "assignedOlHex2"
+ ],
+ "columns_that_look_like_side": [
+  "somaSide",
+  "hemibrainType",
+  "rootSide"
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "torch": "2.7.0",
+ "load_before": [
+  1.279296875,
+  1.85107421875,
+  18.64013671875
+ ],
+ "temp_limit_bytes": 2000000000.0,
+ "rows": [
+  {
+   "graph": "real",
+   "batch": 18,
+   "method": "csr_kernel",
+   "ms": 2.9259590664878488,
+   "ms_per_instance": 0.16255328147154716,
+   "max_error_relative": 1.6359462599353455e-06,
+   "ok": true
+  },
+  {
+   "graph": "real",
+   "batch": 18,
+   "method": "index_add",
+   "ms": 192.95325002167374,
+   "ms_per_instance": 10.719625001204097,
+   "max_error_relative": 1.665761649601916e-06,
+   "ok": true
+  },
+  {
+   "graph": "real",
+   "batch": 18,
+   "method": "index_add_sorted",
+   "ms": 207.68204191699624,
+   "ms_per_instance": 11.537891217610902,
+   "max_error_relative": 1.2186498709187897e-06,
+   "ok": true
+  },
+  {
+   "graph": "real",
+   "batch": 18,
+   "method": "index_add_int32",
+   "ms": 195.2447498915717,
+   "ms_per_instance": 10.846930549531761,
+   "max_error_relative": 1.576315480602205e-06,
+   "ok": true
+  },
+  {
+   "graph": "real",
+   "batch": 36,
+   "method": "csr_kernel",
+   "ms": 3.2773329876363277,
+   "ms_per_instance": 0.09103702743434244,
+   "max_error_relative": 1.1334646635882335e-06,
+   "ok": true
+  },
+  {
+   "graph": "real",
+   "batch": 36,
+   "method": "index_add",
+   "skipped": "temporary 3.53 GB over the limit"
+  },
+  {
+   "graph": "real",
+   "batch": 36,
+   "method": "index_add_sorted",
+   "skipped": "temporary 3.53 GB over the limit"
+  },
+  {
+   "graph": "real",
+   "batch": 36,
+   "method": "index_add_int32",
+   "skipped": "temporary 3.53 GB over the limit"
+  },
+  {
+   "graph": "real",
+   "batch": 108,
+   "method": "csr_kernel",
+   "ms": 9.349041967652738,
+   "ms_per_instance": 0.08656520340419202,
+   "max_error_relative": 1.2505884187701635e-06,
+   "ok": true
+  },
+  {
+   "graph": "real",
+   "batch": 108,
+   "method": "index_add",
+   "skipped": "temporary 10.60 GB over the limit"
+  },
+  {
+   "graph": "real",
+   "batch": 108,
+   "method": "index_add_sorted",
+   "skipped": "temporary 10.60 GB over the limit"
+  },
+  {
+   "graph": "real",
+   "batch": 108,
+   "method": "index_add_int32",
+   "skipped": "temporary 10.60 GB over the limit"
+  },
+  {
+   "graph": "degree:1",
+   "batch": 18,
+   "method": "csr_kernel",
+   "ms": 2.400082885287702,
+   "ms_per_instance": 0.13333793807153901,
+   "max_error_relative": 5.546531439976067e-07,
+   "ok": true
+  },
+  {
+   "graph": "degree:1",
+   "batch": 18,
+   "method": "index_add",
+   "ms": 193.72945895884186,
+   "ms_per_instance": 10.762747719935659,
+   "max_error_relative": 5.637361433120338e-07,
+   "ok": true
+  },
+  {
+   "graph": "degree:1",
+   "batch": 18,
+   "method": "index_add_sorted",
+   "ms": 206.3336669234559,
+   "ms_per_instance": 11.462981495747549,
+   "max_error_relative": 4.829969450035464e-07,
+   "ok": true
+  },
+  {
+   "graph": "degree:1",
+   "batch": 18,
+   "method": "index_add_int32",
+   "ms": 196.33979198988527,
+   "ms_per_instance": 10.907766221660292,
+   "max_error_relative": 5.397486273984764e-07,
+   "ok": true
+  },
+  {
+   "graph": "degree:1",
+   "batch": 36,
+   "method": "csr_kernel",
+   "ms": 3.39991704095155,
+   "ms_per_instance": 0.09444214002643195,
+   "max_error_relative": 6.131893114722434e-07,
+   "ok": true
+  },
+  {
+   "graph": "degree:1",
+   "batch": 36,
+   "method": "index_add",
+   "skipped": "temporary 3.53 GB over the limit"
+  },
+  {
+   "graph": "degree:1",
+   "batch": 36,
+   "method": "index_add_sorted",
+   "skipped": "temporary 3.53 GB over the limit"
+  },
+  {
+   "graph": "degree:1",
+   "batch": 36,
+   "method": "index_add_int32",
+   "skipped": "temporary 3.53 GB over the limit"
+  },
+  {
+   "graph": "degree:1",
+   "batch": 108,
+   "method": "csr_kernel",
+   "ms": 10.393791017122567,
+   "ms_per_instance": 0.09623880571409783,
+   "max_error_relative": 5.171039889526402e-07,
+   "ok": true
+  },
+  {
+   "graph": "degree:1",
+   "batch": 108,
+   "method": "index_add",
+   "skipped": "temporary 10.60 GB over the limit"
+  },
+  {
+   "graph": "degree:1",
+   "batch": 108,
+   "method": "index_add_sorted",
+   "skipped": "temporary 10.60 GB over the limit"
+  },
+  {
+   "graph": "degree:1",
+   "batch": 108,
+   "method": "index_add_int32",
+   "skipped": "temporary 10.60 GB over the limit"
+  },
+  {
+   "graph": "real",
+   "batch": 108,
+   "method": "think_nosync",
+   "driver_gb_base": 1.0004425048828125,
+   "driver_gb_peak_before_wait": 10.884246826171875,
+   "driver_gb_after_wait": 10.884231567382812,
+   "finite": true
+  },
+  {
+   "graph": "real",
+   "batch": 108,
+   "method": "think_sync",
+   "driver_gb_base": 1.0004425048828125,
+   "driver_gb_peak_before_wait": 10.884246826171875,
+   "driver_gb_after_wait": 10.884231567382812,
+   "finite": true
+  }
+ ],
+ "load_after": [
+  1.08740234375,
+  1.63916015625,
+  16.87060546875
+ ]
+}

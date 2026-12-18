@@ -1,0 +1,245 @@
+# doomFlybot
+
+Does the fruit fly connectome (MaleCNS v1.0, Janelia and Google) carry anything useful for playing Doom that
+degree-matched, type-matched or random null connectomes of the same size do not?
+
+![A run through MAP01: the game frame, the two eyes' input and seven cell types](results/fly_view.gif)
+
+*What the model fly sees on one run through the first map. Details [below](#what-the-model-fly-is-shown).*
+
+## Background
+
+- **The connectome.** MaleCNS v1.0 is a synapse-level electron-microscopy reconstruction of the whole central
+  nervous system of one male *Drosophila melanogaster*, brain and ventral nerve cord: 165,122 traced neurons,
+  each with an annotated cell type and a predicted neurotransmitter.
+- **The claim being tested.** A public project, DOOM-x-Fly, ran that connectome as a fixed recurrent network
+  inside a Doom agent; by the author's figure the agent finishes the first level in 57 of 100 runs.
+- **The test.** Run the real connectome as a connectome-constrained rate model, beside a ladder of null models
+  (degree-preserving shuffles, shuffles within cell type, side and visual column, random graphs of the same
+  size) and a no-network arm, all under the same rules. If the nulls do as well, the connectivity is not what
+  does the work. Every result here is reported that way.
+
+## Answer
+
+**Not for playing Doom.** Wherever a readout is trained, to play or to decode the player's self-motion, the
+degree-preserving and type-preserving nulls, a random graph, or no network at all do as well as the real
+connectome. The DOOM-x-Fly result reproduces, and survives shuffling the connectome just as well.
+
+**One visuomotor reflex does survive: the optomotor response.** With no trained readout, wide-field motion
+from the eye model drives the horizontal-system (HS) lobula plate tangential cells and, through them, the
+descending neuron DNp15, with the correct sign for a compensatory turn. In closed loop in the game it holds the
+player's heading against an imposed yaw drift better than each of five random graphs. But null connectomes that
+keep each neuron's cell type, side and retinotopic column do just as well, so in this model the reflex needs
+only type-level connectivity, not the individual synaptic wiring. Looming detection by LPLC2 and olfactory
+steering from one antenna, whether from every olfactory receptor neuron at once or from single food (vinegar)
+and pheromone (cVA) channels, and with a near-side release boost or wind steering gated by odour added, do not
+work in this model.
+
+Four limits:
+
+- **It is about this model.** Every neuron follows the same rate equation with one global gain; synapse counts
+  set the weights and predicted transmitters the sign. The result says what the connectome does in that model,
+  not what the circuit does in a fly.
+- **The type-level conclusion is weaker than it sounds.** Cell types with one neuron a side, such as the HS
+  cells and DNp15 that the reflex runs through, have no partners to swap with, so the type-preserving nulls leave
+  the last steps of the reflex exactly as they are. Stage S checked further up the pathway, but did not remove
+  this limit ([caveats](docs/RESULTS.md#methodological-caveats)).
+- **One male fly.** MaleCNS is a single male. Responses to the pheromone cVA, and the DA1 pathway that carries
+  it, differ between the sexes, so the smell stages (R7, R7b) say nothing about a female connectome such as
+  FlyWire.
+- **The reflex is not shown to help play.** It holds 57 % of the drift, about what a plain image-shift
+  (optic-flow) estimate with no neurons holds (52 %). It is interesting as biology, not as a Doom agent.
+
+The stage-by-stage evidence is in [Results](#results) below.
+
+**Status:** closed on 2026-12-17. Stages F0, P, F1, X, X2, X3, R, R2 to R8, L and S are read; R7b, R7c and SP
+(a spiking model) were added at Andrew's request and are read. F2 and F3 were not run.
+
+## What the model fly is shown
+
+A recorded run through MAP01's corridors, 120 frames (3.4 seconds of play) shown at about half speed; a still is
+`results/fly_view.png`. The screen is split down the middle: the right half goes to the right eye and the
+left half, mirrored, to the left eye. Each eye is 721 columns, about 31 across, and the screen half fills the
+inner two thirds of it. The lower panels are cell types in the eye model (flyvis), drawn as voltage minus its
+value under a grey screen. The frames are dark (about 0.16 brightness). The motion cells T4a to T4d respond
+where a bright edge sweeps across the eye. Description only; made by `flybot/fly_view.py`.
+
+## Does this emulate a fly brain?
+
+No. It is the fly's connectome run with invented physiology, and the project's own tests show how far
+that is from a working brain.
+
+What is real:
+
+- **The connectivity:** which neuron synapses onto which, with how many synapses, and each neuron's predicted
+  neurotransmitter (acetylcholine excitatory; GABA, glutamate and histamine inhibitory), for 165,122 traced
+  neurons of one male fly.
+
+What is not:
+
+- **The neurons:** every cell follows the same simple rate equation, with one gain for the whole graph (stage SP
+  repeats two tests with a standard spiking model instead, with the same answers). Real
+  cell types differ in time constants, thresholds, receptor types and intrinsic dynamics, and none of that is in
+  a connectome.
+- **Everything outside the chemical-synapse connectome:** no neuromodulation, no gap junctions, no plasticity,
+  no body or proprioceptive feedback, no internal state such as hunger.
+- **The eye:** a separate fitted model, handed over to the graph ([how](docs/RESULTS.md#what-the-connectome-gets-from-the-eye)).
+
+What the tests say:
+
+- **Known fly computations fail:** the LPLC2 looming detectors do not prefer looming (stages P and L), and odour on one
+  antenna barely drives the steering descending neurons, from all channels at once (R7) from single food and
+  pheromone channels (R7b), or with near-side release added (R7c); odour does not gate wind steering (R7c).
+- **Null connectomes do as well** wherever a readout is trained (stages F1, X, X2, X3).
+- **One thing survives:** an optomotor turning signal reaches the right steering neurons with the right sign (R, R2, R4)
+  and holds the player's heading in the game (R6), better than each of five random graphs (R8). It needs only
+  type-level connectivity: nulls that keep cell type and side match it on every descending neuron (S).
+
+So "a fly brain plays Doom" is not a fair description of this model or of DOOM-x-Fly. A fair one is: a fixed
+connectome-constrained network, between a hand-built or fitted eye model and a trained readout.
+
+## Results
+
+| Stage | Question | Result |
+|---|---|---|
+| F0 | Can the graph be built and stepped fast enough on one Mac? | Yes. 165,122 traced neurons, stepped on the Apple GPU. |
+| P | Does the model compute direction of motion or looming in the fly graph? | No. Looming failed on the real wiring in both allowed runs, so the stage ended. |
+| F1 | Is the player's own motion easier to read from the real wiring than from rewired graphs? | No. Real scores 0.130 (mean R²); rewired graphs range from 0.075 to 0.135. |
+| X | Does the public "fly connectome plays Doom" result depend on the wiring? | No. It reproduces, and two rewired graphs score the same. |
+| X2 | Does a fully random graph, or no graph, do as well? | Yes. Random graph 44 exits, no graph 37, against 46. |
+| X3 | Does the wiring show if only the descending neurons are read? | No. Linear agreement with the navigator: real 0.71, N1 0.80, N2a 0.70, random 0.80. |
+| R | With no trained readout, does a turning scene drive the steering neurons with the right sign? | Yes on the real graph and on type-and-column rewires; no on degree, type and random graphs. |
+| R2 | Does that signal follow the scene's motion in recorded Doom frames? | Yes, same pattern. DNp15 correlates 0.30 on the real graph; a plain image-shift estimate scores 0.68. |
+| R3 | Does it turn the player against an imposed drift in the game? | Not shown. Every graph, scrambled ones included, resisted the drift by the registered measure, which turned out to be badly drawn. |
+| R4 | Does a brighter or wider view make the signal follow the turn more closely? | Brighter, yes: the correlation rises from 0.39 to 0.60. Wider, no. The type-and-column rewire and the weights shuffle gain exactly as much. |
+| R5 | Do the haltere's sensory neurons drive the wing's b1 motor neuron on their own side? | Yes, and more than in 24 of 25 scrambled graphs, which is exactly the pass line. Rewiring within type and side keeps it. |
+| R6 | With brighter frames and a measure a spinning player cannot pass, does the reflex hold the heading in the game? | Yes. The real graph holds 57 % of an imposed drift by its motion reflex, nothing fitted. A random graph holds 33 %, so by the registered line wiring does not show; the real graph is higher on every view. |
+| R7 | Does smell on one antenna turn the steering neurons toward it? | No. The real graph gives a tiny turn toward the smell, smaller than in 8 of 25 scrambled graphs. |
+| R7b | Do single smell channels on one antenna (vinegar DM1 and VA2, the pheromone cVA via DA1, and both) turn the steering neurons toward them? | No. Turns toward the smell 0.0001 for food and 0.0003 for both, below the 0.001 floor and larger than only 18 and 16 of 25 scrambled graphs. The model has no near-side release difference and no electrical synapses, both used by the fly. |
+| R7c | With near-side release added to every graph, do the food channels turn the steering neurons toward the smell? Does food odour strengthen wind-driven steering? | No to both. The turn is 0.00003 for food and 0.00007 for both, smaller than without the rule because the gain rule then picks a lower gain; the gating is −0.00004. All below the 0.001 floor. |
+| SP | In a spiking model (Shiu and others 2024 constants), do the turn and smell results hold? | Turn, yes and again type-level: real and both type-and-column rewires turn, no scrambled graph does. Smell on DNa02, no (+0.07 and −1.18 Hz). Unregistered: DNp15 moves toward food with cVA, +266 Hz, beyond every scrambled graph but matched by the type-level rewires. |
+| R8 | Does the real graph hold the heading better than each of five random graphs? | Yes. It holds 57 % against −48 % to 33 % for the random graphs, and is higher than every one on all nine views. Graphs keeping each cell's type and side still match it (R6). |
+| L | With a fairer hand-over and a finer gain search, do the looming cells respond to growth? | No. LPLC2 still responds more to a darkening disc than a growing one (37 % prefer growth; the line was 60 %). Looming is closed in this model. |
+| S | Is there any descending neuron whose turn signal a rewire keeping each cell's type and side breaks? | No. Of 384, 45 follow the turn on the real graph; none beats both type-and-side rewires by the 0.15 margin (best 0.06). Random graphs are far below. So the test S2 is not run. |
+
+## Why the reflex survived and the others did not
+
+The early visual system is not run from the connectome: a separate connectome-constrained model of the optic
+lobe (flyvis) computes it, and some of its cell types are handed over to the graph. The share of each cell type's input that comes from those
+handed-over cells, directly and within two steps:
+
+| Cell type | Role | Direct | Within two steps |
+|---|---|---|---|
+| HSE, HSS (lobula plate tangential cells) | motion-stabilising reflex (works) | 0.80 to 0.85 | 0.91 to 0.94 |
+| LPLC2 (lobula plate–lobula columnar, looming) | looming (fails) | 0.36 | 0.53 |
+| LC10a/b/d, LC9, LC11 (lobula columnar) | small objects (not tested: the eye barely reaches them) | 0.00 to 0.01 | 0.03 to 0.22 |
+| DNa02 (steering descending neuron) | steering, via AOTU | 0.00 | 0.01 |
+
+The reflex starts one step from the eye: the HS cells take most of their input from handed-over cells, and pass
+it on to DNp15, a descending neuron. DNp15 itself gets almost none of its input from the eye (0.00 direct, 0.11
+within two steps), so input share alone does not predict which readouts work; a strong first step does. LPLC2
+had a weaker first step and failed. This is a description of a handful of cell types after the fact, not a tested law. A small-object
+stage would need all 53 flyvis types handed over, and even then DNa02 gets about 5 % of its input from them
+within three steps (notebook, 2026-12-17). The project closed there on 2026-12-17.
+
+## More
+
+- **[docs/RESULTS.md](docs/RESULTS.md):** how the eye feeds the graph, how far that is from a real fly, a section
+  on each stage with its table, and the methodological caveats.
+- **[docs/DOOMXFLY_POSTMORTEM.md](docs/DOOMXFLY_POSTMORTEM.md):** the DOOM-x-Fly reproduction and what it shows.
+
+## Terms
+
+- **Null model / null connectome:** a copy of the connectome with synapses reassigned under a stated rule.
+  Degree-preserving (N1) keeps each neuron's in- and out-degree and weights; type-preserving nulls shuffle only
+  between neurons of the same cell type (and side, and visual column where stated); a random graph keeps only the
+  size.
+- **Readout:** the decoder from neuron activity to game actions or to self-motion. Trained readouts are fitted;
+  the reflex stages (R onwards) use none.
+- **Descending neuron (DN):** a neuron projecting from the brain to the ventral nerve cord; the steering DNs
+  (DNa02, DNp15 and others) drive turning.
+- **Optomotor response:** the turn a fly makes to follow wide-field motion, stabilising its heading; in the fly
+  it runs through the lobula plate tangential cells, including HS.
+- **Hand-over:** the flyvis optic-lobe cell types whose activity is fed into the connectome.
+- **Stage codes** (F0, P, R6, S and so on): see the Results table.
+
+## Where things are
+
+| Path | Holds |
+|---|---|
+| [docs/PROPOSAL.md](docs/PROPOSAL.md) | the plan |
+| [docs/PREREG.md](docs/PREREG.md) | pass lines and readings written before each run, and each stage as read |
+| [docs/LAB_NOTEBOOK.md](docs/LAB_NOTEBOOK.md) | what was done, mistakes included |
+| [docs/RESULTS.md](docs/RESULTS.md) | each stage in short, the eye hand-over, and the caveats |
+| [docs/DOOMXFLY_POSTMORTEM.md](docs/DOOMXFLY_POSTMORTEM.md) | postmortem of DOOM-x-Fly |
+| [docs/DOOMXFLY_PORT.md](docs/DOOMXFLY_PORT.md) | the changes made to run DOOM-x-Fly on the Mac, described in words |
+| [flybot/core.py](flybot/core.py) | the graph, the rate network and the rewired arms |
+| [flybot/fetch.sh](flybot/fetch.sh), [flybot/build_graph.py](flybot/build_graph.py), [flybot/inspect_data.py](flybot/inspect_data.py) | stage F0: download, build and inspect the graph |
+| [flybot/eye_flyvis.py](flybot/eye_flyvis.py), [flybot/p_stage.py](flybot/p_stage.py) | stage P |
+| [flybot/f1_eye.py](flybot/f1_eye.py), [flybot/f1_states.py](flybot/f1_states.py), [flybot/f1_probe.py](flybot/f1_probe.py) | stage F1 |
+| [flybot/fly_view.py](flybot/fly_view.py) | the picture and clip above ([png](results/fly_view.png), [gif](results/fly_view.gif)) |
+| [flybot/r_stage.py](flybot/r_stage.py), [flybot/r2_frames.py](flybot/r2_frames.py), [flybot/r2_shift.py](flybot/r2_shift.py) | stages R and R2 |
+| [flybot/r3_loop.py](flybot/r3_loop.py), [flybot/r4_track.py](flybot/r4_track.py), [flybot/r6_loop.py](flybot/r6_loop.py) | the game loop (R3, R6, R8) and the open-loop turning harness (R4, S) |
+| [flybot/r5_cells.py](flybot/r5_cells.py), [flybot/r5_halt.py](flybot/r5_halt.py), [flybot/r7_cells.py](flybot/r7_cells.py), [flybot/r7b_cells.py](flybot/r7b_cells.py), [flybot/r7_sense.py](flybot/r7_sense.py), [flybot/r7c_sense.py](flybot/r7c_sense.py) | stages R5 and R7: the cells chosen, then the run |
+| [flybot/spike.py](flybot/spike.py), [flybot/sp_stage.py](flybot/sp_stage.py) | stage SP: the spiking (LIF) simulator, then the run |
+| `flybot/r3_run.sh` to [flybot/r8_run.sh](flybot/r8_run.sh) | the commands each game stage was run with |
+| [flybot/l_stage.py](flybot/l_stage.py) | stage L |
+| [flybot/s_screen.py](flybot/s_screen.py), [flybot/s_select.py](flybot/s_select.py) | stage S: the screen and its fixed selection rule |
+| [flybot/bench_spmm.py](flybot/bench_spmm.py) | a benchmark of the network step (below) |
+| [flybot/bench_eye.py](flybot/bench_eye.py) | an attempt to run flyvis on the Apple GPU; it does not work yet |
+| [flybot/doomxfly/](flybot/doomxfly/) | scripts that run the ported DOOM-x-Fly; the port is described in [docs/DOOMXFLY_PORT.md](docs/DOOMXFLY_PORT.md) |
+| [results/](results/) | small result files, committed |
+| `ext/` | data, runs, environments and caches; never committed (on the lab machine, symlinks to another drive) |
+
+**A faster network step, not used.** [flybot/bench_spmm.py](flybot/bench_spmm.py) has a short Metal kernel that
+sums each neuron's inputs row by row (sparse CSR) instead of gathering every connection into a temporary and
+adding it back. On the real graph it takes 2.9 ms a step for 18 instances against 95 to 193 ms for the step
+used in every stage, with the same error against float64 (about 1e-6), and needs no multi-gigabyte temporary
+([results/f0_bench_spmm.json](results/f0_bench_spmm.json)). It was validated after the last stage and is not
+wired into `flybot/core.py`.
+
+## How the work is run
+
+- **Controls with every result:** no number for the real wiring without the same number for the rewired
+  graphs and the no-graph arms.
+- **Same rule for every graph:** the gain and every other setting is chosen by one written rule.
+- **Registered first:** readings are fixed in [docs/PREREG.md](docs/PREREG.md) before a run; two failed runs end
+  a stage.
+- **One machine:** a Mac Studio (M5 Max, 64 GB), shared with other projects. [CLAUDE.md](CLAUDE.md) is the set of
+  rules the work ran under on that machine (job queue, storage, the experiments' rules), kept for the record; it
+  is not a setup guide.
+
+## Setup
+
+```bash
+python3.13 -m venv ext/venv && ext/venv/bin/pip install -r requirements.txt
+python3.12 -m venv ext/venv_flyvis        # flyvis needs Python below 3.13; versions in results/pip_freeze_flyvis.txt
+bash flybot/fetch.sh                      # MaleCNS v1.0 flat files into ext/data/malecns_v1
+```
+
+`ext/` can be a folder or a symlink to a larger drive; the data and runs take tens of gigabytes. flyvis's
+pretrained models go in `ext/cache/flyvis` (set `FLYVIS_ROOT_DIR=ext/cache/flyvis`). Scripts that read the
+downloaded data are run as `ext/venv/bin/python -I flybot/<script>.py`.
+
+**What you can reproduce:**
+
+- **With MaleCNS and flyvis installed:** stages P, L, R, R3 to R8 and S. The game stages use Freedoom 2, which
+  ships with ViZDoom.
+- **Needs data not in this repository:** F1 and R2 used recorded Freedoom 2 runs with position labels
+  (`ext/frames`, from a sibling project). X, X2 and X3 need the shareware `DOOM1.WAD` and DOOM-x-Fly at commit
+  b606cf2 with the changes in [docs/DOOMXFLY_PORT.md](docs/DOOMXFLY_PORT.md) made; the scripts look for it in
+  `ext/doomxfly` or `$DOOMXFLY_DIR`.
+- **Hardware:** the scripts use the Apple GPU (`mps`) if present, else the CPU. CUDA is not wired in. flyvis runs
+  on the CPU.
+
+## References
+
+- **MaleCNS v1.0:** FlyEM team, HHMI Janelia and Google Research. https://male-cns.janelia.org/ (CC BY 4.0)
+- **flyvis:** Lappalainen et al., "Connectome-constrained networks predict neural activity across the fly visual
+  system", Nature (2024). https://doi.org/10.1038/s41586-024-07939-3 ; code https://github.com/TuragaLab/flyvis
+- **DOOM-x-Fly:** Aur1ety. https://github.com/Aur1ety/DOOM-x-Fly (commit b606cf2)
+- **doom-fly-control:** gabrycina. https://github.com/gabrycina/doom-fly-control
+- **ViZDoom:** https://github.com/Farama-Foundation/ViZDoom
+- **Freedoom:** https://freedoom.github.io/
+
+Licences and attributions are in [NOTICE](NOTICE); the code is under the Apache License 2.0 ([LICENSE](LICENSE)).

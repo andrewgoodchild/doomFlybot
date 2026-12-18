@@ -1,0 +1,245 @@
+{
+ "descending_neurons": 1312,
+ "fits": [
+  {
+   "graph": "real",
+   "head": "linear",
+   "seed": 0,
+   "heldout_agree": 0.7199841141700745,
+   "majority_agree": 0.5683667394324271,
+   "train": 130542,
+   "heldout": 15117,
+   "seconds": 48.919108867645264
+  },
+  {
+   "graph": "real",
+   "head": "linear",
+   "seed": 1,
+   "heldout_agree": 0.705630898475647,
+   "majority_agree": 0.5554245283018868,
+   "train": 132091,
+   "heldout": 13568,
+   "seconds": 48.48328995704651
+  },
+  {
+   "graph": "real",
+   "head": "linear",
+   "seed": 2,
+   "heldout_agree": 0.7069093585014343,
+   "majority_agree": 0.5710819009100101,
+   "train": 130824,
+   "heldout": 14835,
+   "seconds": 49.99433898925781
+  },
+  {
+   "graph": "real",
+   "head": "mlp",
+   "seed": 0,
+   "heldout_agree": 0.8102136850357056,
+   "majority_agree": 0.5683667394324271,
+   "train": 130542,
+   "heldout": 15117,
+   "seconds": 92.22267699241638
+  },
+  {
+   "graph": "real",
+   "head": "mlp",
+   "seed": 1,
+   "heldout_agree": 0.8000442385673523,
+   "majority_agree": 0.5554245283018868,
+   "train": 132091,
+   "heldout": 13568,
+   "seconds": 92.36205840110779
+  },
+  {
+   "graph": "real",
+   "head": "mlp",
+   "seed": 2,
+   "heldout_agree": 0.8022244572639465,
+   "majority_agree": 0.5710819009100101,
+   "train": 130824,
+   "heldout": 14835,
+   "seconds": 94.06970477104187
+  },
+  {
+   "graph": "n1",
+   "head": "linear",
+   "seed": 0,
+   "heldout_agree": 0.8085598945617676,
+   "majority_agree": 0.5683667394324271,
+   "train": 130542,
+   "heldout": 15117,
+   "seconds": 66.8669171333313
+  },
+  {
+   "graph": "n1",
+   "head": "linear",
+   "seed": 1,
+   "heldout_agree": 0.8000442385673523,
+   "majority_agree": 0.5554245283018868,
+   "train": 132091,
+   "heldout": 13568,
+   "seconds": 49.0585401058197
+  },
+  {
+   "graph": "n1",
+   "head": "linear",
+   "seed": 2,
+   "heldout_agree": 0.7931243777275085,
+   "majority_agree": 0.5710819009100101,
+   "train": 130824,
+   "heldout": 14835,
+   "seconds": 45.61637783050537
+  },
+  {
+   "graph": "n1",
+   "head": "mlp",
+   "seed": 0,
+   "heldout_agree": 0.889197587966919,
+   "majority_agree": 0.5683667394324271,
+   "train": 130542,
+   "heldout": 15117,
+   "seconds": 91.55770874023438
+  },
+  {
+   "graph": "n1",
+   "head": "mlp",
+   "seed": 1,
+   "heldout_agree": 0.8830336332321167,
+   "majority_agree": 0.5554245283018868,
+   "train": 132091,
+   "heldout": 13568,
+   "seconds": 91.49589490890503
+  },
+  {
+   "graph": "n1",
+   "head": "mlp",
+   "seed": 2,
+   "heldout_agree": 0.8703741431236267,
+   "majority_agree": 0.5710819009100101,
+   "train": 130824,
+   "heldout": 14835,
+   "seconds": 93.81332612037659
+  },
+  {
+   "graph": "n2a",
+   "head": "linear",
+   "seed": 0,
+   "heldout_agree": 0.7108553051948547,
+   "majority_agree": 0.5683667394324271,
+   "train": 130542,
+   "heldout": 15117,
+   "seconds": 65.87622714042664
+  },
+  {
+   "graph": "n2a",
+   "head": "linear",
+   "seed": 1,
+   "heldout_agree": 0.6919958591461182,
+   "majority_agree": 0.5554245283018868,
+   "train": 132091,
+   "heldout": 13568,
+   "seconds": 47.16911196708679
+  },
+  {
+   "graph": "n2a",
+   "head": "linear",
+   "seed": 2,
+   "heldout_agree": 0.7011122107505798,
+   "majority_agree": 0.5710819009100101,
+   "train": 130824,
+   "heldout": 14835,
+   "seconds": 45.5550651550293
+  },
+  {
+   "graph": "n2a",
+   "head": "mlp",
+   "seed": 0,
+   "heldout_agree": 0.7971819639205933,
+   "majority_agree": 0.5683667394324271,
+   "train": 130542,
+   "heldout": 15117,
+   "seconds": 88.66903400421143
+  },
+  {
+   "graph": "n2a",
+   "head": "mlp",
+   "seed": 1,
+   "heldout_agree": 0.7832399606704712,
+   "majority_agree": 0.5554245283018868,
+   "train": 132091,
+   "heldout": 13568,
+   "seconds": 89.06974220275879
+  },
+  {
+   "graph": "n2a",
+   "head": "mlp",
+   "seed": 2,
+   "heldout_agree": 0.7859116792678833,
+   "majority_agree": 0.5710819009100101,
+   "train": 130824,
+   "heldout": 14835,
+   "seconds": 90.4778561592102
+  },
+  {
+   "graph": "n4",
+   "head": "linear",
+   "seed": 0,
+   "heldout_agree": 0.814447283744812,
+   "majority_agree": 0.5683667394324271,
+   "train": 130542,
+   "heldout": 15117,
+   "seconds": 43.46814775466919
+  },
+  {
+   "graph": "n4",
+   "head": "linear",
+   "seed": 1,
+   "heldout_agree": 0.8068985939025879,
+   "majority_agree": 0.5554245283018868,
+   "train": 132091,
+   "heldout": 13568,
+   "seconds": 40.531404972076416
+  },
+  {
+   "graph": "n4",
+   "head": "linear",
+   "seed": 2,
+   "heldout_agree": 0.7937984466552734,
+   "majority_agree": 0.5710819009100101,
+   "train": 130824,
+   "heldout": 14835,
+   "seconds": 35.87277102470398
+  },
+  {
+   "graph": "n4",
+   "head": "mlp",
+   "seed": 0,
+   "heldout_agree": 0.8819871544837952,
+   "majority_agree": 0.5683667394324271,
+   "train": 130542,
+   "heldout": 15117,
+   "seconds": 87.8868522644043
+  },
+  {
+   "graph": "n4",
+   "head": "mlp",
+   "seed": 1,
+   "heldout_agree": 0.8747051954269409,
+   "majority_agree": 0.5554245283018868,
+   "train": 132091,
+   "heldout": 13568,
+   "seconds": 89.48972296714783
+  },
+  {
+   "graph": "n4",
+   "head": "mlp",
+   "seed": 2,
+   "heldout_agree": 0.8623525500297546,
+   "majority_agree": 0.5710819009100101,
+   "train": 130824,
+   "heldout": 14835,
+   "seconds": 88.52583813667297
+  }
+ ]
+}

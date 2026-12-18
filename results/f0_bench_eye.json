@@ -1,0 +1,19 @@
+{
+ "torch": "2.7.0",
+ "B": 18,
+ "tics": 20,
+ "load_before": [
+  104.50146484375,
+  159.73486328125,
+  160.63330078125
+ ],
+ "cpu_seconds_per_tic": 0.1307882919209078,
+ "box_eye_seconds_per_tic": 0.05825220805127174,
+ "mps_error": " 295, in _param_api\n    self.dynamics.write_derived_params(params)\n  File \"<repo>/ext/venv_flyvis/lib/python3.12/site-packages/flyvis/network/dynamics.py\", line 166, in write_derived_params\n    params.edges.sign * params.edges.syn_count * params.edges.syn_strength\n    ^^^^^^^^^^^^^^^^^\n  File \"<repo>/ext/venv_flyvis/lib/python3.12/site-packages/flyvis/utils/tensor_utils.py\", line 83, in __getattr__\n    return self.__getitem__(key)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/ext/venv_flyvis/lib/python3.12/site-packages/flyvis/utils/tensor_utils.py\", line 75, in __getitem__\n    self._cache[key] = val.deref()\n                       ^^^^^^^^^^^\n  File \"<repo>/ext/venv_flyvis/lib/python3.12/site-packages/flyvis/utils/tensor_utils.py\", line 25, in deref\n    return self.values.index_select(-1, self.indices)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/ext/venv_flyvis/lib/python3.12/site-packages/torch/utils/_device.py\", line 104, in __torch_function__\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/ext/venv_flyvis/lib/python3.12/site-packages/torch/utils/_device.py\", line 104, in __torch_function__\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Placeholder storage has not been allocated on MPS device!\n",
+ "passes": false,
+ "load_after": [
+  89.04931640625,
+  154.6064453125,
+  158.802734375
+ ]
+}

@@ -1,0 +1,17 @@
+doomFlybot
+
+This project uses the Male CNS connectome, MaleCNS v1.0, by the FlyEM team at HHMI Janelia Research Campus and
+Google Research, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Source: https://male-cns.janelia.org/download/ . None of the data is in this repository; results/ holds counts
+and summaries derived from it. File hashes of the copies used are in results/malecns_v1_SHA256SUMS.txt.
+
+The eye model is flyvis 1.2.0 (TuragaLab, HHMI Janelia; MIT License), with its pretrained network
+flow/0000/000: Lappalainen et al., "Connectome-constrained networks predict neural activity across the fly
+visual system", Nature (2024), https://doi.org/10.1038/s41586-024-07939-3 ; https://github.com/TuragaLab/flyvis .
+It is not bundled; results/fly_view.png and results/fly_view.gif show its outputs.
+
+Stage X reproduces DOOM-x-Fly by Aur1ety (https://github.com/Aur1ety/DOOM-x-Fly , commit b606cf2). That
+repository had no licence file at that commit, so none of its code is included here: docs/DOOMXFLY_PORT.md
+describes the changes made to run it, in words.
+
+Freedoom (BSD-3-Clause) is played through ViZDoom (MIT). Neither is bundled.

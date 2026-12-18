@@ -1,0 +1,177 @@
+{
+ "n": 165000,
+ "threads": 4,
+ "torch": "2.7.0",
+ "load_before": [
+  79.08203125,
+  62.10498046875,
+  47.66650390625
+ ],
+ "budget_ms_per_frame_step": 21.6,
+ "rows": [
+  {
+   "graph": "full_25.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 1,
+   "ms": 784.8780420608819,
+   "ms_per_frame": 784.8780420608819
+  },
+  {
+   "graph": "full_25.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 1,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "full_25.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 1,
+   "ms": 11.05075003579259,
+   "ms_per_frame": 11.05075003579259
+  },
+  {
+   "graph": "full_25.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 16,
+   "ms": 2461.7900419980288,
+   "ms_per_frame": 153.8618776248768
+  },
+  {
+   "graph": "full_25.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 16,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "full_25.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 16,
+   "ms": 147.72783394437283,
+   "ms_per_frame": 9.232989621523302
+  },
+  {
+   "graph": "full_25.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 72,
+   "ms": 5333.810916985385,
+   "ms_per_frame": 74.08070718035258
+  },
+  {
+   "graph": "full_25.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 72,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "full_25.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 72,
+   "skipped": "temporary over 3 GB"
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 1,
+   "ms": 156.69133397750556,
+   "ms_per_frame": 156.69133397750556
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 1,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 1,
+   "ms": 5.246374988928437,
+   "ms_per_frame": 5.246374988928437
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 16,
+   "ms": 547.1429999452084,
+   "ms_per_frame": 34.19643749657553
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 16,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 16,
+   "ms": 19.791207974776626,
+   "ms_per_frame": 1.236950498423539
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "cpu",
+   "method": "sparse_csr",
+   "batch": 72,
+   "ms": 1015.4882919741794,
+   "ms_per_frame": 14.104004055196937
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "mps",
+   "method": "sparse_coo",
+   "batch": 72,
+   "error": "Could not run 'aten::_sparse_coo_tensor_with_dims_and_tensors' with arguments from the 'SparseMPS' backend. This could be because the operator doesn't exist for this backend, or was omitted during the"
+  },
+  {
+   "graph": "pruned_4.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 72,
+   "ms": 102.15829103253782,
+   "ms_per_frame": 1.4188651532296919
+  }
+ ],
+ "load_after": [
+  92.12841796875,
+  70.00927734375,
+  51.97119140625
+ ],
+ "best": {
+  "full_25.6M": {
+   "graph": "full_25.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 16,
+   "ms": 147.72783394437283,
+   "ms_per_frame": 9.232989621523302
+  },
+  "pruned_4.6M": {
+   "graph": "pruned_4.6M",
+   "device": "mps",
+   "method": "gather_index_add",
+   "batch": 16,
+   "ms": 19.791207974776626,
+   "ms_per_frame": 1.236950498423539
+  }
+ },
+ "meets_budget": {
+  "full_25.6M": true,
+  "pruned_4.6M": true
+ }
+}

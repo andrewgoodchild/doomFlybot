@@ -1,0 +1,373 @@
+{
+ "policy": "agent",
+ "ckpt": "/Volumes/Scratch/doomFlybot/doomxfly/out/e1m1_eye/v2_r3/student.pt",
+ "blind": null,
+ "sample": true,
+ "wiggle": 6,
+ "wiggle_moves": false,
+ "sticky": 0.0,
+ "temperature": 1.25,
+ "seed_base": 10000,
+ "eval_s": 471.45313787460327,
+ "episodes": 32,
+ "exit_rate": 0.4375,
+ "exit_ci95": [
+  0.28125,
+  0.625
+ ],
+ "progress": {
+  "n": 32,
+  "mean": 0.826010717847282,
+  "std": 0.2694840765135772,
+  "median": 0.9596536753166547,
+  "iqm": 0.931841220836692,
+  "min": 0.056161097925175874,
+  "max": 1.0,
+  "mean_ci95": [
+   0.7254493455907601,
+   0.9090513937287972
+  ],
+  "iqm_ci95": [
+   0.8334517939096578,
+   0.9801482564960594
+  ]
+ },
+ "tics_exited_mean": 3357.4285714285716,
+ "dead": 14,
+ "timeout": 4,
+ "kills_mean": 1.8125,
+ "action_hist": {
+  "move_forward": 0.601,
+  "move_backward": 0.018,
+  "turn_left": 0.074,
+  "turn_right": 0.095,
+  "strafe_left": 0.016,
+  "strafe_right": 0.018,
+  "attack": 0.136,
+  "use": 0.042
+ },
+ "exit_rate_wiggle0": 0.0,
+ "exit_rate_wiggle_gt0": 0.5185185185185185,
+ "per_episode": [
+  {
+   "seed": 10014,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 1412,
+   "best_progress": 0.6051948702501795,
+   "kills": 1.0,
+   "wiggle": 3
+  },
+  {
+   "seed": 10001,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 1952,
+   "best_progress": 0.593943140900705,
+   "kills": 2.0,
+   "wiggle": 0
+  },
+  {
+   "seed": 10004,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 2204,
+   "best_progress": 0.8396481914909742,
+   "kills": 2.0,
+   "wiggle": 5
+  },
+  {
+   "seed": 10000,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 2328,
+   "best_progress": 1.0,
+   "kills": 2.0,
+   "wiggle": 4
+  },
+  {
+   "seed": 10015,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 2528,
+   "best_progress": 1.0,
+   "kills": 2.0,
+   "wiggle": 2
+  },
+  {
+   "seed": 10002,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 2572,
+   "best_progress": 1.0,
+   "kills": 2.0,
+   "wiggle": 5
+  },
+  {
+   "seed": 10011,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 2684,
+   "best_progress": 1.0,
+   "kills": 2.0,
+   "wiggle": 4
+  },
+  {
+   "seed": 10010,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 2852,
+   "best_progress": 0.9629492436341154,
+   "kills": 3.0,
+   "wiggle": 5
+  },
+  {
+   "seed": 10008,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 3048,
+   "best_progress": 1.0,
+   "kills": 3.0,
+   "wiggle": 5
+  },
+  {
+   "seed": 10013,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 3220,
+   "best_progress": 0.9041945334430976,
+   "kills": 3.0,
+   "wiggle": 2
+  },
+  {
+   "seed": 10005,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 3532,
+   "best_progress": 0.8377176475706057,
+   "kills": 2.0,
+   "wiggle": 1
+  },
+  {
+   "seed": 10009,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 3632,
+   "best_progress": 0.838283167093882,
+   "kills": 2.0,
+   "wiggle": 4
+  },
+  {
+   "seed": 10016,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 1888,
+   "best_progress": 1.0,
+   "kills": 2.0,
+   "wiggle": 3
+  },
+  {
+   "seed": 10007,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 4300,
+   "best_progress": 0.9563581069991939,
+   "kills": 2.0,
+   "wiggle": 1
+  },
+  {
+   "seed": 10006,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 4764,
+   "best_progress": 1.0,
+   "kills": 2.0,
+   "wiggle": 2
+  },
+  {
+   "seed": 10017,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 3192,
+   "best_progress": 0.889081716252886,
+   "kills": 1.0,
+   "wiggle": 5
+  },
+  {
+   "seed": 10031,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 2928,
+   "best_progress": 0.9629492436341154,
+   "kills": 2.0,
+   "wiggle": 0
+  },
+  {
+   "seed": 10018,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 3400,
+   "best_progress": 0.8805600356975959,
+   "kills": 1.0,
+   "wiggle": 1
+  },
+  {
+   "seed": 10025,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 2596,
+   "best_progress": 1.0,
+   "kills": 3.0,
+   "wiggle": 4
+  },
+  {
+   "seed": 10012,
+   "exited": false,
+   "dead": false,
+   "timeout": true,
+   "tics": 6284,
+   "best_progress": 0.5912130921065205,
+   "kills": 1.0,
+   "wiggle": 4
+  },
+  {
+   "seed": 10003,
+   "exited": false,
+   "dead": false,
+   "timeout": true,
+   "tics": 6300,
+   "best_progress": 0.09570791773470522,
+   "kills": 0.0,
+   "wiggle": 0
+  },
+  {
+   "seed": 10026,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 3848,
+   "best_progress": 0.8377176475706057,
+   "kills": 2.0,
+   "wiggle": 3
+  },
+  {
+   "seed": 10027,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 4244,
+   "best_progress": 0.8377176475706057,
+   "kills": 1.0,
+   "wiggle": 0
+  },
+  {
+   "seed": 10024,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 4552,
+   "best_progress": 1.0,
+   "kills": 3.0,
+   "wiggle": 5
+  },
+  {
+   "seed": 10030,
+   "exited": false,
+   "dead": false,
+   "timeout": true,
+   "tics": 6276,
+   "best_progress": 0.19514048678180496,
+   "kills": 0.0,
+   "wiggle": 6
+  },
+  {
+   "seed": 10029,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 4624,
+   "best_progress": 1.0,
+   "kills": 1.0,
+   "wiggle": 6
+  },
+  {
+   "seed": 10023,
+   "exited": false,
+   "dead": true,
+   "timeout": false,
+   "tics": 3656,
+   "best_progress": 0.547805184456254,
+   "kills": 1.0,
+   "wiggle": 0
+  },
+  {
+   "seed": 10020,
+   "exited": false,
+   "dead": false,
+   "timeout": true,
+   "tics": 6284,
+   "best_progress": 0.056161097925175874,
+   "kills": 0.0,
+   "wiggle": 4
+  },
+  {
+   "seed": 10021,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 5184,
+   "best_progress": 1.0,
+   "kills": 3.0,
+   "wiggle": 2
+  },
+  {
+   "seed": 10019,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 2516,
+   "best_progress": 1.0,
+   "kills": 2.0,
+   "wiggle": 4
+  },
+  {
+   "seed": 10022,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 4212,
+   "best_progress": 1.0,
+   "kills": 2.0,
+   "wiggle": 4
+  },
+  {
+   "seed": 10028,
+   "exited": true,
+   "dead": false,
+   "timeout": false,
+   "tics": 3508,
+   "best_progress": 1.0,
+   "kills": 3.0,
+   "wiggle": 1
+  }
+ ]
+}

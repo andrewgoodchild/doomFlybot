@@ -1,0 +1,148 @@
+{
+ "note": "not registered; computed after the run from ext/runs/r3/*.npz. held = 1 - mean |net turn| / 350 degrees",
+ "arms": {
+  "shift": {
+   "1.0": {
+    "held": 0.521,
+    "share_of_tics_at_limit": 0.0,
+    "mean_abs_step": 0.96
+   }
+  },
+  "real": {
+   "2.0": {
+    "held": 0.411,
+    "share_of_tics_at_limit": 0.0,
+    "mean_abs_step": 1.84
+   },
+   "6.0": {
+    "held": 0.44,
+    "share_of_tics_at_limit": 0.054,
+    "mean_abs_step": 2.53
+   },
+   "20.0": {
+    "held": -0.085,
+    "share_of_tics_at_limit": 0.366,
+    "mean_abs_step": 6.03
+   }
+  },
+  "typecol1": {
+   "2.0": {
+    "held": 0.198,
+    "share_of_tics_at_limit": 0.0,
+    "mean_abs_step": 1.84
+   },
+   "6.0": {
+    "held": -1.023,
+    "share_of_tics_at_limit": 0.087,
+    "mean_abs_step": 4.67
+   },
+   "20.0": {
+    "held": -2.69,
+    "share_of_tics_at_limit": 0.757,
+    "mean_abs_step": 8.96
+   }
+  },
+  "weights": {
+   "2.0": {
+    "held": 0.41,
+    "share_of_tics_at_limit": 0.0,
+    "mean_abs_step": 1.53
+   },
+   "6.0": {
+    "held": 0.585,
+    "share_of_tics_at_limit": 0.095,
+    "mean_abs_step": 3.07
+   },
+   "20.0": {
+    "held": 0.496,
+    "share_of_tics_at_limit": 0.376,
+    "mean_abs_step": 5.88
+   }
+  },
+  "type1": {
+   "2.0": {
+    "held": -0.417,
+    "share_of_tics_at_limit": 0.0,
+    "mean_abs_step": 3.57
+   },
+   "6.0": {
+    "held": -2.018,
+    "share_of_tics_at_limit": 0.538,
+    "mean_abs_step": 6.69
+   },
+   "20.0": {
+    "held": -2.344,
+    "share_of_tics_at_limit": 0.63,
+    "mean_abs_step": 7.31
+   }
+  },
+  "type2": {
+   "2.0": {
+    "held": -3.074,
+    "share_of_tics_at_limit": 0.394,
+    "mean_abs_step": 8.15
+   },
+   "6.0": {
+    "held": -3.934,
+    "share_of_tics_at_limit": 0.962,
+    "mean_abs_step": 9.87
+   },
+   "20.0": {
+    "held": -4.0,
+    "share_of_tics_at_limit": 0.999,
+    "mean_abs_step": 10.0
+   }
+  },
+  "degree1": {
+   "2.0": {
+    "held": 0.148,
+    "share_of_tics_at_limit": 0.003,
+    "mean_abs_step": 1.8
+   },
+   "6.0": {
+    "held": 0.412,
+    "share_of_tics_at_limit": 0.056,
+    "mean_abs_step": 2.64
+   },
+   "20.0": {
+    "held": 0.624,
+    "share_of_tics_at_limit": 0.427,
+    "mean_abs_step": 6.59
+   }
+  },
+  "degree2": {
+   "2.0": {
+    "held": 0.084,
+    "share_of_tics_at_limit": 0.007,
+    "mean_abs_step": 2.1
+   },
+   "6.0": {
+    "held": 0.105,
+    "share_of_tics_at_limit": 0.079,
+    "mean_abs_step": 3.08
+   },
+   "20.0": {
+    "held": 0.209,
+    "share_of_tics_at_limit": 0.401,
+    "mean_abs_step": 6.57
+   }
+  },
+  "random1": {
+   "2.0": {
+    "held": 0.331,
+    "share_of_tics_at_limit": 0.029,
+    "mean_abs_step": 2.38
+   },
+   "6.0": {
+    "held": 0.425,
+    "share_of_tics_at_limit": 0.088,
+    "mean_abs_step": 2.94
+   },
+   "20.0": {
+    "held": 0.571,
+    "share_of_tics_at_limit": 0.296,
+    "mean_abs_step": 4.87
+   }
+  }
+ }
+}
