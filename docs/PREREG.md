@@ -1728,3 +1728,89 @@ Task 1734 (2026-12-18, 17:53 to 21:27, shared `gpu` group; slowed by other proje
   so the drive is mostly the cVA (DA1) channel, which this stage did not test alone. DNp15 is a steering neuron
   for visual course control; this shows the model routes the smell's side to it, not that a fly steers to odour
   that way. One male fly.
+
+## Stage R9a: PS321 and DNp15 while turning and moving forward (written 2026-12-29, before it is run on any graph but `degree:99`)
+
+Reopened at Andrew's request after an outside review. A 2025 paper (Nature Neuroscience, PMC12148931) describes a
+circuit that keeps a fly's course steady at different forward speeds: HS and H2 cells, an inhibitory cell called bIPS
+(PS321 in MaleCNS) and DNp15. This asks whether the rate model shows the paper's effects on this connectome. Open
+loop: gratings, no game, nothing trained.
+
+### What is run (`flybot/r9a_stage.py`, stimuli from `flybot/r9a_eye.py`, `flybot/r9a_run.sh`)
+
+- **Model, hand-over, gain rule:** stage R's, unchanged. The gain is picked once per graph with nothing silenced,
+  then kept for every silencing.
+- **Stimuli:** a scene rotating right or left at stage R's speed, with forward translation at T = 0, 0.71, 1.42 and
+  2.14 times that (the paper's ratios); translation alone; grey.
+- **Silencing (a cell held at 0):** left, right and both PS321 on every graph. On `real`, `ps321swap` and the
+  type-and-column rewires also left and right DNp15 (a check of the readout only) and left, right and both of a
+  matched control, PVLP030, picked by the rule in the code: a GABA cell, one a side, that reaches descending neurons
+  but not DNp15, HS or H2, closest to PS321 in total output.
+- **Arms (31):** real; `ps321swap` (the real graph with PS321's synapses onto DNp15 moved to the other side);
+  type-and-column rewires 1 and 2; weights; signs; degree 1 to 10, type 1 to 10, random 1 to 5.
+
+### Quantities
+
+- **Bias:** DNp15 right minus left, averaged over grey and the two pure rotations. **Bias contrast:** bias with left
+  PS321 silenced minus bias with right PS321 silenced. In walking flies, silencing left bIPS gives drift to the right
+  and right bIPS to the left (the paper's Fig. 7e), so the fly's sign is positive.
+- **Translation preference:** PS321's response to translation alone minus its mean response to the pure rotations.
+- **Turn signal D(T):** DNp15 right minus left, rotation right minus rotation left. **Retention:** D(2.14) / D(0).
+  **Retention loss:** retention intact minus retention with both PS321 silenced; the same for the control cells.
+
+### Which graphs each line is scored against
+
+Counted from the wiring alone, before any run: the 15 degree and random graphs have no PS321-to-DNp15 synapse. The
+ten type rewires keep them, on sides drawn by chance, because each type has one cell a side. Five keep the fly's
+crossed pattern whole (type 2, 4, 8, 9, 10), two have it reversed (1, 7) and three are mixed (3, 5, 6). The usual
+"larger than 24 of 25" line would therefore fail even if the circuit worked. The 15 are the null graphs here; the
+type rewires get a line of their own. Both type-and-column rewires keep these connections exactly.
+
+### Pass lines
+
+1. **Bias:** on real, the bias contrast is above 0.001, above the size of the contrast in every one of the 15 null
+   graphs, and above the size of the control cells' contrast.
+2. **Bias follows the wiring:** the contrast is below -0.001 on `ps321swap`, and at least 6 of the 7 unmixed type
+   rewires have the sign their wiring gives (2, 4, 8, 9, 10 above 0.001; 1, 7 below -0.001).
+3. **Preference:** on real, PS321's translation preference is above 0.001 and above every one of the 15.
+4. **Speed:** on real, D(0) is above 0.001 both intact and with both PS321 silenced, the retention loss is at least
+   0.10, and it is above the control cells' loss.
+
+By chance: line 1 and line 3 about 1 in 16 each; the seven signs in line 2 about 1 in 16. The 0.10 in line 4 is my
+choice, not the paper's.
+
+### Done before this was written
+
+- **Stimuli:** the rotation-only clip is identical to stage P's (largest difference 0.0).
+- **`degree:99`, one smoke test (115 s, gain 4):** silenced cells are at exactly 0. Bias contrast -0.000005,
+  preference +0.0002, retention loss 0.003 on a D(0) of -0.003, all near nothing, as a graph without the circuit
+  should be.
+- **Wiring counts on real:** PS321 left to DNp15 right 158 synapses, right to left 127, same side 1 each.
+- **Known from stage R:** the real graph turns, with D on DNp15 +0.046 at gain 2. D(0) here is the same measurement,
+  so its sign is not a prediction. DNp15 rests at 0.006 and 0.005, just above zero.
+- **Not looked at:** any silencing, PS321's activity or any compound stimulus on any arm but `degree:99`.
+
+### Readings
+
+- **Bias, reproduced:** lines 1 and 2 pass. **Line 1 only:** the contrast is there, but not shown to come from the
+  crossed synapses.
+- **Speed, reproduced:** lines 3 and 4 pass. This is the paper's claim about forward motion, tested there by imaging
+  and a model, not in walking flies.
+- **Level:** type-level if both type-and-column rewires pass the same lines. They keep the direct connections, so
+  this is expected and cannot show that finer wiring matters.
+- **All four pass:** a closed-loop stage in the game (R9b) is worth proposing to Andrew. It is not started otherwise.
+- **Description:** the paper's asymmetry index for DNp15 and each HS cell at each T; DNa02 and DNa01; both PS321
+  silenced against intact, where flies showed no bias; the DNp15 silencings; weights and signs.
+- **Expected:** lines 1 and 2 pass at about three in four. They follow from the wiring's signs provided PS321 is
+  active at rest and DNp15 stays above zero, which is the main risk. Line 3 at about two in three. Line 4 at about
+  one in three: the rate model has no reason to share the fly's speed tuning. All four at about one in four.
+
+### Limits
+
+- **Lines 1 and 2 are close to the wiring diagram.** They show the model passes the sign through, not a discovery.
+- **Silencing in the model is instant and total;** in the flies it was genetic.
+- **No behaviour:** a bias on DNp15 is not a drift. Gratings, one rotation speed, one gain rule, one male fly.
+
+### Cost
+
+About 70 minutes of GPU, one process an arm, in the shared `gpu` group. Over an hour, so it waits for Andrew.
