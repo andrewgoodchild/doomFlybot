@@ -1,6 +1,6 @@
 """Stage R4: does a better-lit or wider view make the steering signal follow the turn more closely? (docs/PREREG.md)
 
-Runs in the flyvis environment and plays the game, so it is started from a shell (CLAUDE.md):
+Runs in the flyvis environment and plays the game, so it is started from a shell:
 
     FLYVIS_ROOT_DIR=ext/cache/flyvis ext/venv_flyvis/bin/python -m flybot.r4_track --arms shift real typecol:1 ...
 

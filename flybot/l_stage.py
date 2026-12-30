@@ -3,7 +3,7 @@
     ext/venv/bin/python -m flybot.l_stage --arms real typecol:1 ... [--out results/l_stage.json]
 
 Stage P's stimuli, readings and deep hand-over (ext/runs/p/eye_fx.npz), with two changes made after an outside review
-(docs/LAB_NOTEBOOK.md, 2026-12-10):
+(2026-12-10):
 
 - Hand-over: each type's voltage is taken relative to its own grey-screen value and divided by its own spread,
       rate = clip(0.25 + 0.25 * (v - grey_type) / sd_type, 0, 1)

@@ -2,7 +2,7 @@
 
     ext/venv/bin/python -I flybot/r7b_cells.py
 
-Self-contained, because it reads the downloaded annotation file (CLAUDE.md). As flybot/r7_cells.py: a sensory
+Self-contained, because it reads the downloaded annotation file. As flybot/r7_cells.py: a sensory
 neuron's side is its entry nerve's (rootSide); those without one are left out. Groups (docs/PREREG.md, stage R7b):
 'food' the ORNs of DM1 and VA2, the two glomeruli needed for attraction to vinegar; 'cva' the ORNs of DA1, which
 carry the pheromone cVA; 'both' the two together; 'fly' the ORNs of VA1v, another fly-odour channel, for

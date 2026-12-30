@@ -2,7 +2,7 @@
 
     ext/venv/bin/python -I flybot/r5_cells.py
 
-Self-contained, because it reads the downloaded annotation file (CLAUDE.md). The graph's own 'side' is the cell body's
+Self-contained, because it reads the downloaded annotation file. The graph's own 'side' is the cell body's
 side, which most sensory neurons lack; here a sensory neuron's side is its entry nerve's (the annotation's rootSide).
 Writes ext/data/graph/r5_cells.npz with indices into the graph's node list.
 """

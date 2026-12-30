@@ -1,5 +1,5 @@
 """Stage R6: the closed loop of stage R3 again, with a measure a spinning player cannot pass (docs/PREREG.md, stage R6).
-Runs in the flyvis environment and plays the game, so it is started from a shell (CLAUDE.md):
+Runs in the flyvis environment and plays the game, so it is started from a shell:
 
     FLYVIS_ROOT_DIR=ext/cache/flyvis ext/venv_flyvis/bin/python -m flybot.r6_loop --arms shift real typecol:1 ...
 

@@ -1,7 +1,12 @@
 # Pre-registration
 
-Pass lines and readings, written before each run. Changes after seeing results are logged in
-`LAB_NOTEBOOK.md` and marked here.
+Pass lines and readings, written before each run. Changes after seeing results are marked here.
+
+Notes for readers of the public copy (2026-12-31): "the notebook" is a private working log and is not published. Commits
+before 2026-12-18 were squashed, so the history shows the order of registration and run only for SP2 and R9a. The scripts
+`run_graph.sh` and `dn_fit.py` named in stages X to X3 followed DOOM-x-Fly's unlicensed code closely and were removed;
+[DOOMXFLY_PORT.md](DOOMXFLY_PORT.md) describes what they did. The text of each stage is otherwise as written, and later
+notes are dated.
 
 ## F0: data and speed (written 2026-12-02, before the download)
 
@@ -1180,6 +1185,10 @@ Held at k = 2 (95 % interval over the nine views); held reversed is the same wit
   the real graph's does not (0.51 to 0.61).
 - **Not registered:** the type-and-column rewire falls to 0.19 at k = 4 and hits the turn limit on 66 % of
   reversed tics; the real graph and weights shuffle do not fall. Likely oscillation from the signal's lag.
+- **Added 2026-12-31, after an outside review:** "nothing fitted" means no trained readout. The signal's settled value is
+  looked up at the player's true heading each tic, and the signal is divided by its own spread. The yardstick's 0.52 is
+  set by its gain of 1: smoothed and at gain 8 it holds 0.86 (`results/r6_yardstick.json`, not registered), so real
+  against yardstick is not a fair comparison. No registered line used it.
 
 ## Stage R8: the real graph against five random graphs in the game (written 2026-12-10, before random graphs 2 to 5 are run on anything)
 
@@ -1304,6 +1313,8 @@ written were kept and the rest were run again with the code unchanged. Results: 
 - **Not registered:** the start scenes animate (6 % of MAP01's pixels, 11 % of MAP03's, MAP02's almost
   none), and the game runs on through every arm, so each arm saw them at a different moment. Real and
   random 1 repeated R6 to within 0.004 all the same.
+- **Added 2026-12-31, after an outside review:** the intervals cover views, not random graphs. Coming first of six happens
+  one time in six by luck. The pass stands as registered, but it is thin evidence about random graphs in general.
 
 ## Stage L, as read (2026-12-15)
 
@@ -1728,6 +1739,8 @@ Task 1734 (2026-12-18, 17:53 to 21:27, shared `gpu` group; slowed by other proje
   so the drive is mostly the cVA (DA1) channel, which this stage did not test alone. DNp15 is a steering neuron
   for visual course control; this shows the model routes the smell's side to it, not that a fly steers to odour
   that way. One male fly.
+- **Added 2026-12-31, after an outside review:** SP2 used SP's 30 graphs with new noise, and the two correlate at 0.998
+  across graphs. It rules out noise, not chance in the graphs, and is not an independent test.
 
 ## Stage R9a: PS321 and DNp15 while turning and moving forward (written 2026-12-29, before it is run on any graph but `degree:99`)
 
@@ -1865,3 +1878,7 @@ registered; no line was changed after the run.
 - **Gain differs between arms in line 3.** Real settles at gain 2 and all 15 null graphs at 4, where rates are higher.
   Type 1, the only type rewire at gain 2, gives the same preference as real (+0.0061). This may be why line 3 failed.
   The gain rule was registered and the line stays failed.
+- **Added 2026-12-31, after an outside review.** All 11 graphs that keep cell types and ran at gain 4 are above all 15 null
+  graphs on line 3 (lowest +0.0272, largest null +0.0182), which supports the gain explanation. And bIPS's projection to
+  the opposite HSN and HSE cells hardly acts here: 0.1 to 0.2 % of their input synapses, and silencing PS321 moves them
+  by at most 0.0001 out of 0.17. Lines 3 and 4 stay failed.

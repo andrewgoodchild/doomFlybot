@@ -11,7 +11,9 @@ visual system", Nature (2024), https://doi.org/10.1038/s41586-024-07939-3 ; http
 It is not bundled; results/fly_view.png and results/fly_view.gif show its outputs.
 
 Stage X reproduces DOOM-x-Fly by Aur1ety (https://github.com/Aur1ety/DOOM-x-Fly , commit b606cf2). That
-repository had no licence file at that commit, so none of its code is included here: docs/DOOMXFLY_PORT.md
-describes the changes made to run it, in words.
+repository has no licence file, so its code is not included here: docs/DOOMXFLY_PORT.md describes in words the
+changes made to it and how it was run. The scripts in flybot/doomxfly/ only call its package, which must be obtained
+from its author. Two scripts that followed its code closely (run_graph.sh and dn_fit.py) were removed on 2026-12-31.
 
-Freedoom (BSD-3-Clause) is played through ViZDoom (MIT). Neither is bundled.
+Freedoom (BSD-3-Clause, by the contributors to the Freedoom project, https://freedoom.github.io/) is played through
+ViZDoom (MIT). Neither is bundled; the game frames in results/fly_view.png and results/fly_view.gif show Freedoom's art.

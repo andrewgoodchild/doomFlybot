@@ -1,5 +1,5 @@
 """Stage R3: the turning reflex closed around the game (docs/PREREG.md, stage R3). Runs in the flyvis environment and
-plays the game, so it is started from a shell (CLAUDE.md):
+plays the game, so it is started from a shell:
 
     FLYVIS_ROOT_DIR=ext/cache/flyvis ext/venv_flyvis/bin/python -m flybot.r3_loop --arms shift real typecol:1 ...
 

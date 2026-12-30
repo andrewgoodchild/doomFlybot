@@ -2,7 +2,7 @@
 
     ext/venv/bin/python -I flybot/r7_cells.py
 
-Self-contained, because it reads the downloaded annotation file (CLAUDE.md). A sensory neuron's side is its entry
+Self-contained, because it reads the downloaded annotation file. A sensory neuron's side is its entry
 nerve's (the annotation's rootSide); those without one are left out. Groups: 'smell' is every olfactory receptor
 neuron, 'co2' the ORN_V type alone, 'wind' Johnston's organ types C and E. Writes ext/data/graph/r7_cells.npz with
 indices into the graph's node list.

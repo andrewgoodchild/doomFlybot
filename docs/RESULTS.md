@@ -2,7 +2,7 @@
 
 The answer and the stage table are in the [README](../README.md). This page has how the eye feeds the graph, how
 far that is from a real fly, a short account of each stage, and the caveats. Pass lines and full readings are in
-[PREREG.md](PREREG.md); what was done day by day, mistakes included, is in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md).
+[PREREG.md](PREREG.md).
 
 ## What the connectome gets from the eye
 
@@ -176,8 +176,10 @@ side is the more active in the real graph (`results/r5_halt.json`).
 
 ## Stage R6: the fly's reflex steers the player
 
-The player is turned by a steady drift, and the right-minus-left DNp15 signal turns it back, with nothing
-fitted. Each trial is also run with the sign reversed: a real motion reflex then speeds the drift, while a
+The player is turned by a steady drift, and the right-minus-left DNp15 signal turns it back, with no trained
+readout. Two things are measured for each graph beforehand: the value the signal settles to on a still view, every 2
+degrees round the circle, which is looked up at the player's true heading on every tic and subtracted; and the signal's
+spread, which it is divided by. Each trial is also run with the sign reversed: a real motion reflex then speeds the drift, while a
 signal that only depends on what the view looks like would hold the heading either way. Share of the drift
 cancelled at the registered gain, over nine views (`results/r6_loop.json`).
 
@@ -191,8 +193,20 @@ cancelled at the registered gain, over nine views (`results/r6_loop.json`).
 | Degree rewire | −0.01 | +0.04 |
 | Random | 0.33 (0.25–0.41) | −0.31 |
 
-- **The reflex works in Doom:** the real graph cancels more of the drift than the image-shift yardstick, by
-  responding to motion.
+- **The reflex works in Doom:** the real graph cancels over half the drift by responding to motion.
+- **It does not beat the yardstick** (corrected 2026-12-31 after an outside review; an earlier version said it did). The
+  yardstick's 0.52 is what a gain of 1 gives: turning back as much as is seen leaves about half. With the shift smoothed
+  and the gain raised it holds far more and turns far less. Run in the same game and views, not registered, and picked
+  from 20 settings after seeing them (`flybot/r6_yardstick.py`, `results/r6_yardstick.json`):
+
+  | Controller | Held | Total turn (degrees) | Net turn |
+  |---|---|---|---|
+  | Real graph, gain 2 (registered) | 0.57 | 206 | 151 |
+  | Image shift, gain 1 (as registered) | 0.52 | 168 | 168 |
+  | Image shift, smoothed (0.1 a tic), gain 8 | 0.86 | 48 | 48 |
+  | Image shift, unsmoothed, gain 2 | 0.97 | 1721 | 9 |
+
+  The last row shows again that "held" alone does not show steadiness: it holds the heading by swinging at the turn limit.
 - **Against a random graph:** the real graph holds 0.24 more (0.16 to 0.32), and more on all nine views. This
   comparison was not registered; the registered line asked that no side-scrambling graph hold by motion, and
   the random one does, weakly and unevenly.
@@ -254,6 +268,11 @@ do the same (+233, +304), so it is type-level. Food alone gives +10 Hz, beyond o
 the spiking model the side of a cVA-containing odour reaches the optomotor neuron DNp15; the steering neuron
 registered for smell, DNa02, stays near zero (`results/sp2_stage.json`).
 
+**This repeats SP rather than testing it independently** (pointed out in an outside review, 2026-12-31). The 30 graphs are
+the same and only the noise is new, so SP and SP2 correlate at 0.998 across graphs. It shows SP's signal was not noise. It
+does not show the signal is special to this smell: that would need cVA alone, and another one-sided smell driving a
+similar number of cells. Neither has been run.
+
 ## Stage R9a: one side of the course-control circuit reproduced, its speed effect not
 
 A 2025 paper (Nature Neuroscience, PMC12148931) describes an inhibitory cell, bIPS (PS321 here), that crosses to DNp15
@@ -271,6 +290,12 @@ open loop, with PS321 silenced on one side or both.
   the turn signal, and follows almost directly from the wiring's signs. It is type-level: both type-and-column rewires
   give it (+0.0075, +0.0071).
 - **Not reproduced:** the turn signal fades with forward speed in the HS cells already, and PS321 makes no difference.
+- **Part of the circuit hardly acts in this model.** In the paper bIPS also projects to the HSN and HSE cells on the other
+  side. Those synapses are in the graph, but are only 0.1 to 0.2 % of those cells' input, and weights here follow synapse
+  counts: silencing PS321 changes HSN and HSE by at most 0.0001 out of 0.17. So the speed line tests the circuit
+  without that loop doing anything, which may be a fault of the model and not of the wiring.
+- **The preference line may have failed on gain.** The real graph ran at gain 2 and the 15 null graphs at 4. All 11 graphs
+  that keep cell types and ran at 4 are above all 15 (lowest +0.0272, against +0.0182). The line stays failed.
 - **Weak control:** the matched control cells (PVLP030) turned out to be about 13 times quieter than PS321 at rest, so
   their zero says little. The swapped graph and the type rewires carry the result.
 
@@ -293,6 +318,9 @@ same nine views (`results/r8_loop.json`, reading `results/r8_reading.json`).
 
 - **Pass:** every interval is above zero, and the real graph holds more on every view against every random graph.
 - **Two random graphs hold less than nothing:** they turn the player the wrong way.
+- **Five random graphs are few.** The intervals cover the nine views, not the spread between random graphs. If the real
+  graph were just another draw, it would still come first of six one time in six. Nineteen random graphs would bring that
+  to one in twenty; the other 14 have not been run (noted 2026-12-31, after an outside review).
 - **It does not say the detail matters:** graphs keeping each cell's type and side matched the real one in R6.
 
 ## Stage L: looming again, closed
@@ -322,6 +350,35 @@ by 0.15 (`results/s_screen.json`, `results/s_select.json`).
 45 readouts follow the turn on the real graph; none beats the rewires by 0.15 (the largest margin is 0.06), so
 no follow-up test was run. Random graphs are far below on all of them.
 
+## Why the reflex survived and the others did not
+
+The early visual system is not run from the connectome: a separate connectome-constrained model of the optic
+lobe (flyvis) computes it, and some of its cell types are handed over to the graph. The share of each cell type's input that comes from those
+handed-over cells, directly and within two steps:
+
+| Cell type | Role | Direct | Within two steps |
+|---|---|---|---|
+| HSE, HSS (lobula plate tangential cells) | motion-stabilising reflex (works) | 0.80 to 0.85 | 0.91 to 0.94 |
+| LPLC2 (lobula plate–lobula columnar, looming) | looming (fails) | 0.36 | 0.53 |
+| LC10a/b/d, LC9, LC11 (lobula columnar) | small objects (not tested: the eye barely reaches them) | 0.00 to 0.01 | 0.03 to 0.22 |
+| DNa02 (steering descending neuron) | steering, via AOTU | 0.00 | 0.01 |
+
+The reflex starts one step from the eye: the HS cells take most of their input from handed-over cells, and pass
+it on to DNp15, a descending neuron. DNp15 itself gets almost none of its input from the eye (0.00 direct, 0.11
+within two steps), so input share alone does not predict which readouts work; a strong first step does. LPLC2
+had a weaker first step and failed. This is a description of a handful of cell types after the fact, not a tested law. A small-object
+stage would need all 53 flyvis types handed over, and even then DNa02 gets about 5 % of its input from them
+within three steps. The project closed there on 2026-12-17.
+
+## A faster network step, not used
+
+[flybot/bench_spmm.py](../flybot/bench_spmm.py) has a short Metal kernel that
+sums each neuron's inputs row by row (sparse CSR) instead of gathering every connection into a temporary and
+adding it back. On the real graph it takes 2.9 ms a step for 18 instances against 95 to 193 ms for the step
+used in every stage, with the same error against float64 (about 1e-6), and needs no multi-gigabyte temporary
+([results/f0_bench_spmm.json](../results/f0_bench_spmm.json)). It was validated after the last stage and is not
+wired into `flybot/core.py`.
+
 ## Methodological caveats
 
 An outside review of the code and results (2026-12-10) found these. Each was checked against the data; none
@@ -350,4 +407,5 @@ as noted.
 - **R6 divides each graph's signal by its own spread.** The weights shuffle's raw signal is 120 times smaller
   than the real graph's, and is scaled up to match. The standing-still map removes a resting bias that is eight
   times larger in the random graph than in the real one. Both are measured, not fitted, but they are settings
-  per graph that "nothing fitted" should mention.
+  per graph that "nothing fitted" should mention. The map is also read at the player's true heading, which nothing in the
+  model computes.

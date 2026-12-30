@@ -4,3 +4,5 @@ __pycache__/
 .env
 _vizdoom.ini
 .DS_Store
+CLAUDE.md
+docs/LAB_NOTEBOOK.md

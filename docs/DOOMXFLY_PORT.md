@@ -32,9 +32,34 @@ add three switches the stage needed.
    original `dn_vpn` readout reads (10,511, settable as `FLYBRAIN_EYE_N`). Its features are their drive averaged
    over the substeps, and the change since the last frame, normalised as in the original.
 
-## Running it
+## How each graph was run (stages X and X2)
 
-The scripts in [`flybot/doomxfly/`](../flybot/doomxfly/) run the author's pipeline for any graph file. They look
-for the checkout in `ext/doomxfly` or `$DOOMXFLY_DIR`. The results are in [`results/doomxfly/`](../results/doomxfly/),
-and the account is in [DOOMXFLY_POSTMORTEM.md](DOOMXFLY_POSTMORTEM.md). Until 2026-12-17 this repository held
-the diff itself (`results/doomxfly/port.patch`); it was removed because it quoted unlicensed code.
+The scripts that did this followed the author's own closely, so they are not included. They ran the author's training
+module (`flybrain.train.level_bc`) once for each graph, with `FLYBRAIN_SUBGRAPH` pointing at the graph file and
+`FLYBRAIN_LEVEL_OUT` at a folder of its own:
+
+1. **Demonstrations:** the same 200 runs of the scripted navigator for every graph.
+2. **Round 0:** compute the readout features on the demonstrations (batch 64) and fit the 256-unit head.
+3. **Rounds 1 to 3:** let the last round's agent play 48 games with the navigator labelling each step, the navigator
+   steering 0.5, 0.3 and 0.15 of the time (seeds from 51,000, 52,000 and 53,000, actions sampled); then recompute the
+   features and refit on everything so far.
+4. **Temperature:** play 32 games (seeds from 10,000) at each of 0.75, 1.0, 1.25 and 1.5; keep the one with the most
+   exits, ties broken by mean progress.
+5. **Final:** 100 games on seeds 20,000 to 20,099 at that temperature, and 100 more with the frames scrambled.
+
+16 game workers, on the Apple GPU. The graphs were the author's subgraph and three from the author's own generators
+(N1, N2a, N4, seed 0); the no-graph arm used the `eye` readout above.
+
+## The descending-neuron fit (stage X3)
+
+This used the cached round-0 features of the real, N1, N2a and N4 graphs and played no game. The columns of the 1,312
+descending neurons were kept (rates and first differences), standardised on the training rows, and a head fitted with the
+author's settings: a tenth of the episodes held out, 20 epochs of AdamW (learning rate 0.003, weight decay 0.0001,
+cosine schedule), batches of 1,024, label smoothing 0.05, best epoch kept. Two heads, linear and 256-unit, three seeds
+each; the seed sets the held-out episodes and the starting weights.
+
+## What is here
+
+[`flybot/doomxfly/`](../flybot/doomxfly/) holds three short checks of the port, which call the author's package and need
+the checkout. The results are in [`results/doomxfly/`](../results/doomxfly/), and the account is in
+[DOOMXFLY_POSTMORTEM.md](DOOMXFLY_POSTMORTEM.md).
