@@ -86,7 +86,7 @@ Four limits:
 The stage-by-stage evidence is in [Results](#results) below.
 
 **Status:** closed on 2026-12-17. Stages F0, P, F1, X, X2, X3, R, R2 to R8, L and S are read; R7b, R7c, SP and SP2
-(a spiking model) were added at Andrew's request and are read. F2 and F3 were not run.
+(a spiking model) and R9a were added at Andrew's request and are read. F2 and F3 were not run.
 
 ## What the model fly is shown
 
@@ -154,6 +154,7 @@ connectome-constrained network, between a hand-built or fitted eye model and a t
 | SP | In a spiking model (Shiu and others 2024 constants), do the turn and smell results hold? | Turn, yes and again type-level: real and both type-and-column rewires turn, no scrambled graph does. Smell on DNa02, no (+0.07 and −1.18 Hz). Unregistered: DNp15 moves toward food with cVA, +266 Hz, beyond every scrambled graph but matched by the type-level rewires. |
 | SP2 | Registered after SP: on new random numbers, does smell on one side move DNp15 toward it? | Food with cVA, yes: +272 Hz, beyond all 25 scrambled graphs, and both type-and-column rewires do the same (type-level). Food alone, no: +10 Hz, beyond only 21 of 25. |
 | R8 | Does the real graph hold the heading better than each of five random graphs? | Yes. It holds 57 % against −48 % to 33 % for the random graphs, and is higher than every one on all nine views. Graphs keeping each cell's type and side still match it (R6). |
+| R9a | Does silencing PS321 (bIPS), an inhibitory cell of the course-control circuit, do in the model what it does in flies? | Half. Silencing one side biases DNp15 toward the side flies drift to, and the bias reverses when the synapses are swapped (small, type-level). PS321 makes no difference to how the turn signal holds up at forward speed. |
 | L | With a fairer hand-over and a finer gain search, do the looming cells respond to growth? | No. LPLC2 still responds more to a darkening disc than a growing one (37 % prefer growth; the line was 60 %). Looming is closed in this model. |
 | S | Is there any descending neuron whose turn signal a rewire keeping each cell's type and side breaks? | No. Of 384, 45 follow the turn on the real graph; none beats both type-and-side rewires by the 0.15 margin (best 0.06). Random graphs are far below. So the test S2 is not run. |
 

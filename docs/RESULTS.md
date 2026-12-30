@@ -254,6 +254,28 @@ do the same (+233, +304), so it is type-level. Food alone gives +10 Hz, beyond o
 the spiking model the side of a cVA-containing odour reaches the optomotor neuron DNp15; the steering neuron
 registered for smell, DNa02, stays near zero (`results/sp2_stage.json`).
 
+## Stage R9a: one side of the course-control circuit reproduced, its speed effect not
+
+A 2025 paper (Nature Neuroscience, PMC12148931) describes an inhibitory cell, bIPS (PS321 here), that crosses to DNp15
+and helps flies hold course at different forward speeds. The rate model was shown rotation with forward motion added,
+open loop, with PS321 silenced on one side or both.
+
+| Registered line | Real | Compared with | Passes |
+|---|---|---|---|
+| Bias: left PS321 silenced minus right | +0.0025 | 15 null graphs −0.0001 to +0.0018; control cells 0.0000 | yes |
+| Bias follows the wiring | | sides swapped −0.0025; 7 of 7 type rewires have their wiring's sign | yes |
+| PS321 prefers forward motion to rotation | +0.0061 | above 13 of 15 null graphs (largest +0.0182) | no |
+| Silencing PS321 costs turn signal at speed (line: 0.10) | 0.000 | control cells 0.000 | no |
+
+- **Reproduced:** silencing one PS321 biases DNp15 toward the side flies drift to. The effect is small, about 5 % of
+  the turn signal, and follows almost directly from the wiring's signs. It is type-level: both type-and-column rewires
+  give it (+0.0075, +0.0071).
+- **Not reproduced:** the turn signal fades with forward speed in the HS cells already, and PS321 makes no difference.
+- **Weak control:** the matched control cells (PVLP030) turned out to be about 13 times quieter than PS321 at rest, so
+  their zero says little. The swapped graph and the type rewires carry the result.
+
+A closed-loop stage in the game needed all four lines, so it is not proposed (`results/r9a_stage.json`).
+
 ## Stage R8: the real graph against five random graphs
 
 Stage R6's loop again, with four more random graphs. Share of the drift held at the registered gain, over the

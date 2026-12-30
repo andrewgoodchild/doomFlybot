@@ -1814,3 +1814,54 @@ choice, not the paper's.
 ### Cost
 
 About 70 minutes of GPU, one process an arm, in the shared `gpu` group. Over an hour, so it waits for Andrew.
+
+## Stage R9a, as read (2026-12-30)
+
+Task 1839 (2026-12-30, 13:55 to 15:03, shared `gpu` group), 31 arms, all exit 0. `results/r9a_stage.json`. Scored as
+registered; no line was changed after the run.
+
+| Arm | Gain | Bias contrast | Translation preference | D(0) | Retention, intact | Retention, both PS321 silenced | Loss |
+|---|---|---|---|---|---|---|---|
+| Real | 2 | +0.0025 | +0.0061 | +0.0459 | 0.326 | 0.326 | 0.000 |
+| `ps321swap` | 2 | −0.0025 | +0.0061 | +0.0422 | 0.326 | 0.326 | +0.001 |
+| Type-and-column 1, 2 | 4, 4 | +0.0075, +0.0071 | +0.0272, +0.0285 | +0.172, +0.168 | 0.372, 0.363 | 0.350, 0.342 | +0.022, +0.020 |
+| Weights | 1 | 0.0000 | +0.0015 | +0.0016 | 0.296 | 0.296 | −0.001 |
+| Signs | 4 | −0.0285 | −0.0007 | +0.0174 | 0.164 | 0.186 | −0.022 |
+| 15 null graphs (degree, random) | 4 | −0.0001 to +0.0018 | −0.0051 to +0.0182 | −0.012 to +0.030 | | | |
+
+1. **Bias: passes.** +0.0025, above 0.001, above all 15 null graphs and above the control cells' contrast (0.0000).
+   The margin is thin against one graph: degree 2 gives +0.0018 with no direct PS321-to-DNp15 synapse. The other 14
+   are within 0.0001 of zero.
+2. **Bias follows the wiring: passes.** `ps321swap` gives −0.0025, and all 7 unmixed type rewires have the sign their
+   wiring gives (types 2, 4, 8, 9, 10: +0.0083 to +0.0130; types 1, 7: −0.0026, −0.0107).
+3. **Preference: fails.** +0.0061 is above the floor but above only 13 of the 15 null graphs (random 1 +0.0182,
+   random 4 +0.0167).
+4. **Speed: fails.** D(0) is positive in both cases (+0.0459, +0.0441), but silencing both PS321 changes retention by
+   0.000, against the 0.10 asked for. The control cells' loss is also 0.000.
+
+- **Reading.** Bias: reproduced. Speed: not reproduced. Not all four pass, so R9b is not proposed.
+- **Level:** type-level. Both type-and-column rewires pass line 1 (and line 3) and fail line 4. They keep the direct
+  connections, so this cannot show that finer wiring matters.
+- **As expected** for lines 1 and 2 (three in four) and line 4 (one in three); line 3 was put at two in three.
+
+### Description
+
+- **Size:** the bias contrast is about 5 % of the turn signal D(0) (0.0025 against 0.0459). Silencing one DNp15
+  instead of the other gives 0.038.
+- **Both silenced:** bias moves by +0.0003 on real, against +0.0014 (left) and −0.0011 (right) for one side. Flies
+  also showed no bias with both silenced.
+- **Asymmetry index at T = 0, 0.71, 1.42, 2.14, on real:** DNp15 0.58, 0.49, 0.26, 0.16, and 0.53, 0.45, 0.24, 0.15
+  with both PS321 silenced. HSE 0.65, 0.57, 0.27, 0.13; HSN and HSS are alike. The turn signal already fades with
+  forward speed in the HS cells, and DNp15 follows it with or without PS321.
+- **Other steering neurons:** silencing PS321 on real leaves D on DNa02 (+0.0048 at T = 0) and DNa01 (+0.0001)
+  unchanged to about 0.0001.
+
+### Checked after the result, not registered
+
+- **The control cells are a weak control.** On real, PVLP030 rests at 0.0007 against PS321's 0.0094, and reaches
+  0.003 against 0.026 to 0.029 while turning (one CPU run of the same model, 32 s; PS321 and DNp15 match the stage's
+  rates). It was matched on output synapses, not on activity, so its zero says little. The evidence that the bias comes
+  from PS321's crossed synapses is line 2, not this control.
+- **Gain differs between arms in line 3.** Real settles at gain 2 and all 15 null graphs at 4, where rates are higher.
+  Type 1, the only type rewire at gain 2, gives the same preference as real (+0.0061). This may be why line 3 failed.
+  The gain rule was registered and the line stays failed.
