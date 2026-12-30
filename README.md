@@ -68,6 +68,12 @@ work in the rate model. In a spiking model (stages SP and SP2) food with cVA on 
 optomotor descending neuron, strongly toward that side, beyond every scrambled graph; but, like the reflex, the
 type-level nulls match it, and the main steering neuron for smell (DNa02) does not respond.
 
+**A piece of the circuit around that reflex is half reproduced** (stage R9a). In flies, silencing the inhibitory
+neuron bIPS (PS321 in MaleCNS) on one side makes the fly drift. In the rate model the same silencing biases DNp15
+toward the side flies drift to, weakly (about 5 % of the turn signal), and the bias reverses when its synapses are
+moved to the other side. The neuron's proposed role at higher forward speed does not appear: silencing it makes no
+difference there.
+
 Four limits:
 
 - **It is about this model.** Every neuron follows the same rate equation with one global gain; synapse counts
@@ -85,8 +91,10 @@ Four limits:
 
 The stage-by-stage evidence is in [Results](#results) below.
 
-**Status:** closed on 2026-12-17. Stages F0, P, F1, X, X2, X3, R, R2 to R8, L and S are read; R7b, R7c, SP and SP2
-(a spiking model) and R9a were added at Andrew's request and are read. F2 and F3 were not run.
+**Status:** closed on 2026-12-17, with a few stages added since; the last, R9a, was read on 2026-12-30 and nothing
+is running. Stages F0, P, F1, X, X2, X3, R, R2 to R8, L and S are read; R7b, R7c, SP and SP2 (a spiking model) and
+R9a were added at Andrew's request and are read. F2 and F3 were not run. R9b, R9a's circuit in closed loop in the
+game, needed all four of R9a's pass lines; two passed, so it is not planned.
 
 ## What the model fly is shown
 
@@ -128,6 +136,8 @@ What the tests say:
 - **One thing survives:** an optomotor turning signal reaches the right steering neurons with the right sign (R, R2, R4)
   and holds the player's heading in the game (R6), better than each of five random graphs (R8). It needs only
   type-level connectivity: nulls that keep cell type and side match it on every descending neuron (S).
+- **One circuit is half right:** silencing PS321 (bIPS) on one side biases DNp15 toward the side flies drift to, but
+  its effect at forward speed is missing (R9a).
 
 So "a fly brain plays Doom" is not a fair description of this model or of DOOM-x-Fly. A fair one is: a fixed
 connectome-constrained network, between a hand-built or fitted eye model and a trained readout.
@@ -217,8 +227,9 @@ within three steps (notebook, 2026-12-17). The project closed there on 2026-12-1
 | [flybot/r_stage.py](flybot/r_stage.py), [flybot/r2_frames.py](flybot/r2_frames.py), [flybot/r2_shift.py](flybot/r2_shift.py) | stages R and R2 |
 | [flybot/r3_loop.py](flybot/r3_loop.py), [flybot/r4_track.py](flybot/r4_track.py), [flybot/r6_loop.py](flybot/r6_loop.py) | the game loop (R3, R6, R8) and the open-loop turning harness (R4, S) |
 | [flybot/r5_cells.py](flybot/r5_cells.py), [flybot/r5_halt.py](flybot/r5_halt.py), [flybot/r7_cells.py](flybot/r7_cells.py), [flybot/r7b_cells.py](flybot/r7b_cells.py), [flybot/r7_sense.py](flybot/r7_sense.py), [flybot/r7c_sense.py](flybot/r7c_sense.py) | stages R5 and R7: the cells chosen, then the run |
-| [flybot/spike.py](flybot/spike.py), [flybot/sp_stage.py](flybot/sp_stage.py) | stage SP: the spiking (LIF) simulator, then the run |
+| [flybot/spike.py](flybot/spike.py), [flybot/sp_stage.py](flybot/sp_stage.py) | stages SP and SP2: the spiking (LIF) simulator, then the run |
 | `flybot/r3_run.sh` to [flybot/r8_run.sh](flybot/r8_run.sh) | the commands each game stage was run with |
+| [flybot/r9a_eye.py](flybot/r9a_eye.py), [flybot/r9a_stage.py](flybot/r9a_stage.py), [flybot/r9a_run.sh](flybot/r9a_run.sh) | stage R9a: the eye's response to turning plus forward motion, the silencing run, and its commands |
 | [flybot/l_stage.py](flybot/l_stage.py) | stage L |
 | [flybot/s_screen.py](flybot/s_screen.py), [flybot/s_select.py](flybot/s_select.py) | stage S: the screen and its fixed selection rule |
 | [flybot/bench_spmm.py](flybot/bench_spmm.py) | a benchmark of the network step (below) |
@@ -255,11 +266,13 @@ bash flybot/fetch.sh                      # MaleCNS v1.0 flat files into ext/dat
 
 `ext/` can be a folder or a symlink to a larger drive; the data and runs take tens of gigabytes. flyvis's
 pretrained models go in `ext/cache/flyvis` (set `FLYVIS_ROOT_DIR=ext/cache/flyvis`). Scripts that read the
-downloaded data are run as `ext/venv/bin/python -I flybot/<script>.py`.
+downloaded data are run as `ext/venv/bin/python -I flybot/<script>.py`; the stages are run as
+modules, `python -m flybot.<stage>`, with the environment named at the top of each script or in its `_run.sh`. That
+also clears the empty temp folders Metal leaves behind on a Mac.
 
 **What you can reproduce:**
 
-- **With MaleCNS and flyvis installed:** stages P, L, R, R3 to R8 and S. The game stages use Freedoom 2, which
+- **With MaleCNS and flyvis installed:** stages P, L, R, R3 to R8, R9a, S, SP and SP2. The game stages use Freedoom 2, which
   ships with ViZDoom.
 - **Needs data not in this repository:** F1 and R2 used recorded Freedoom 2 runs with position labels
   (`ext/frames`, from a sibling project). X, X2 and X3 need the shareware `DOOM1.WAD` and DOOM-x-Fly at commit
@@ -273,6 +286,8 @@ downloaded data are run as `ext/venv/bin/python -I flybot/<script>.py`.
 - **MaleCNS v1.0:** FlyEM team, HHMI Janelia and Google Research. https://male-cns.janelia.org/ (CC BY 4.0)
 - **flyvis:** Lappalainen et al., "Connectome-constrained networks predict neural activity across the fly visual
   system", Nature (2024). https://doi.org/10.1038/s41586-024-07939-3 ; code https://github.com/TuragaLab/flyvis
+- **bIPS circuit (stage R9a):** Erginkaya et al., "A competitive disinhibitory network for robust optic flow
+  processing in Drosophila", Nature Neuroscience (2025). https://doi.org/10.1038/s41593-025-01948-9
 - **DOOM-x-Fly:** Aur1ety. https://github.com/Aur1ety/DOOM-x-Fly (commit b606cf2)
 - **doom-fly-control:** gabrycina. https://github.com/gabrycina/doom-fly-control
 - **ViZDoom:** https://github.com/Farama-Foundation/ViZDoom
